@@ -133,22 +133,9 @@ e2e/              Playwright specs and the screenshot generator
 
 The client mirrors the API's model. Doctors and patients are many-to-many through assignments, which keep the full history of who cared for whom and when.
 
-```mermaid
-erDiagram
-  USERS ||--o{ AUDIT_LOGS : performs
-  USERS ||--o{ SESSIONS : "signs in with"
-  DOCTORS ||--o{ ASSIGNMENTS : has
-  PATIENTS ||--o{ ASSIGNMENTS : has
-  TAXONOMIES ||--o{ DOCTORS : "specialization"
-  TAXONOMIES ||--o{ PATIENTS : "condition"
+![Entity relationship diagram: eight collections, doctors and patients linked many-to-many through assignments](docs/er-diagram.svg)
 
-  USERS { string email string role string status }
-  DOCTORS { string code string name string specialization string hospital string status int activePatientCount }
-  PATIENTS { string code string name string condition string severity string careStatus date intakeDate }
-  ASSIGNMENTS { objectId doctorId objectId patientId date assignedAt date endedAt }
-  TAXONOMIES { string type string key string label boolean active }
-  AUDIT_LOGS { string action string entityType date createdAt }
-```
+The diagram is also available as [`docs/er-diagram.svg`](docs/er-diagram.svg). It lists all eight collections with every field.
 
 ## Technical decisions
 

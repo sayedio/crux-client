@@ -59,7 +59,15 @@ function Card({
   );
 }
 
-function Fact({ label, children, className }: { label: string; children: React.ReactNode; className?: string }) {
+function Fact({
+  label,
+  children,
+  className,
+}: {
+  label: string;
+  children: React.ReactNode;
+  className?: string;
+}) {
   return (
     <div className={className}>
       <dt className="text-caption text-ink-muted">{label}</dt>
@@ -89,7 +97,8 @@ function buildHistory(assignments: AssignmentDto[], audit: AuditLogDto[]): Histo
       events.push({
         id: `${a.id}-end`,
         at: a.endedAt,
-        text: a.endReason === 'PATIENT_DELETED' ? `Removed from ${name}'s list` : `Removed from ${name}'s list`,
+        text:
+          a.endReason === 'PATIENT_DELETED' ? `Removed from ${name}'s list` : `Removed from ${name}'s list`,
         by: a.endedBy?.name,
       });
     }
@@ -129,7 +138,13 @@ export function PatientDetailView({ patientId }: { patientId: string }) {
 
   const patient = detail.data;
   if (detail.isError && !patient) {
-    return <ErrorState title="Couldn't load this patient" error={detail.error} onRetry={() => void detail.refetch()} />;
+    return (
+      <ErrorState
+        title="Couldn't load this patient"
+        error={detail.error}
+        onRetry={() => void detail.refetch()}
+      />
+    );
   }
   if (!patient) return null;
 
@@ -253,7 +268,10 @@ export function PatientDetailView({ patientId }: { patientId: string }) {
                       aria-label={`Remove ${withDoctorPrefix(a.doctor.name)}`}
                       loading={removeDoctor.isPending && removeDoctor.variables?.doctorId === a.doctor.id}
                       onClick={() =>
-                        removeDoctor.mutate({ doctorId: a.doctor.id, doctorName: withDoctorPrefix(a.doctor.name) })
+                        removeDoctor.mutate({
+                          doctorId: a.doctor.id,
+                          doctorName: withDoctorPrefix(a.doctor.name),
+                        })
                       }
                     >
                       <UserMinus /> Remove
@@ -304,7 +322,10 @@ export function PatientDetailView({ patientId }: { patientId: string }) {
             </Fact>
             <Fact label="Email">
               {patient.email ? (
-                <a href={`mailto:${patient.email}`} className="inline-flex min-w-0 items-center gap-2 hover:underline">
+                <a
+                  href={`mailto:${patient.email}`}
+                  className="inline-flex min-w-0 items-center gap-2 hover:underline"
+                >
                   <Mail className="size-4 shrink-0 text-ink-muted" aria-hidden />
                   <span className="truncate">{patient.email}</span>
                 </a>
@@ -362,7 +383,9 @@ export function PatientDetailView({ patientId }: { patientId: string }) {
         </Card>
       </div>
 
-      {sheet === 'edit' && <PatientSheet mode="edit" patientId={patient.id} onClose={() => void setSheet(null)} />}
+      {sheet === 'edit' && (
+        <PatientSheet mode="edit" patientId={patient.id} onClose={() => void setSheet(null)} />
+      )}
 
       <ConfirmDialog
         open={confirmDelete}

@@ -78,3 +78,11 @@ export const distributionQuery = (api: AnalyticsApi, dimension: DistributionDime
     staleTime: 60_000,
     refetchOnWindowFocus: false,
   });
+
+/** Used to word the comparison, e.g. "up 8% on the previous 30 days". */
+export const RANGE_PREVIOUS: Record<DashboardRange, string> = {
+  '7d': 'the previous 7 days',
+  '30d': 'the previous 30 days',
+  '90d': 'the previous 90 days',
+  '12m': 'the previous 12 months',
+};

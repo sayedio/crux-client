@@ -15,6 +15,7 @@ import { ApiError } from '@/lib/api/api-error';
 import { markSignedIn, safeNextPath } from '@/lib/auth/session-marker';
 import { publicEnv } from '@/lib/env';
 import { asRoute } from '@/lib/routes';
+import { ensureTimeZoneCookie } from '@/lib/tz';
 import { loginSchema } from '@/shared';
 import { createAuthApi } from './api';
 
@@ -65,6 +66,7 @@ export function LoginForm({ next, reason }: { next?: string | undefined; reason?
         rememberMe: values.rememberMe ?? false,
       });
       markSignedIn();
+      ensureTimeZoneCookie();
       queryClient.clear();
       router.replace(asRoute(safeNextPath(next)));
       router.refresh();

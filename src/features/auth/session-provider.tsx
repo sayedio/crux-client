@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import * as React from 'react';
 import { setSessionExpiredHandler } from '@/lib/api/client-fetcher';
 import { markSignedIn, markSignedOut } from '@/lib/auth/session-marker';
+import { ensureTimeZoneCookie } from '@/lib/tz';
 import { hasPermission, type AuthSessionDto, type Permission, type UserDto } from '@/shared';
 
 interface SessionValue {
@@ -42,11 +43,7 @@ export function SessionProvider({
   React.useEffect(() => {
     markSignedIn();
 
-    // The server reads the visitor's time zone from this cookie so analytics prefetch buckets by local days.
-    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-    if (tz && !document.cookie.split('; ').some((c) => c === `dt_tz=${encodeURIComponent(tz)}`)) {
-      document.cookie = `dt_tz=${encodeURIComponent(tz)}; Path=/; Max-Age=31536000; SameSite=Lax`;
-    }
+    ensureTimeZoneCookie();
 
     setSessionExpiredHandler(() => {
       queryClient.clear();

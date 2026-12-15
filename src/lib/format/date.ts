@@ -8,7 +8,7 @@ const dateTimeFmt = new Intl.DateTimeFormat('en-GB', {
   hour12: false,
 });
 const shortFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' });
-const monthFmt = new Intl.DateTimeFormat('en-GB', { month: 'short', year: '2-digit' });
+const monthFmt = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric' });
 const relFmt = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
 
 const toDate = (value: string | Date): Date => (value instanceof Date ? value : new Date(value));
@@ -25,7 +25,7 @@ export const formatDateTime = (value: string | Date): string =>
 export const formatShortDate = (value: string | Date): string =>
   shortFmt.format(toDate(value)).replace('Sept', 'Sep');
 
-/** `Nov 26`, for chart axes with monthly buckets. */
+/** `Nov 2026`, for chart axes with monthly buckets. */
 export const formatMonth = (value: string | Date): string => monthFmt.format(toDate(value));
 
 /** Relative for the last 7 days ("12 min ago", "yesterday"), absolute after that. */

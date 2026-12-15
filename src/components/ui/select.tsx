@@ -22,6 +22,7 @@ interface SelectProps {
   disabled?: boolean;
   invalid?: boolean;
   'aria-describedby'?: string;
+  'aria-label'?: string;
   className?: string;
 }
 

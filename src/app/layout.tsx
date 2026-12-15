@@ -4,6 +4,7 @@ import { NuqsAdapter } from 'nuqs/adapters/next/app';
 import { ThemeProvider } from 'next-themes';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
+import { DensityApplier } from '@/lib/density';
 import { QueryProvider } from '@/lib/query/query-provider';
 import './globals.css';
 
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <NuqsAdapter>
               <TooltipProvider>{children}</TooltipProvider>
               <Toaster />
+              <DensityApplier />
             </NuqsAdapter>
           </QueryProvider>
         </ThemeProvider>

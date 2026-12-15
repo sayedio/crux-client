@@ -25,6 +25,9 @@ export interface RowAction {
   destructive?: boolean;
   /** Draws a divider above this action. */
   separated?: boolean;
+  disabled?: boolean;
+  /** Shown as a tooltip when the action is disabled. */
+  disabledReason?: string;
 }
 
 export interface ColumnDef<T> {
@@ -85,16 +88,19 @@ function Actions({ actions, label }: { actions: RowAction[]; label: string }) {
         {actions.map((a) => (
           <React.Fragment key={a.id}>
             {a.separated && <DropdownMenuSeparator />}
-            <DropdownMenuItem
-              destructive={a.destructive}
-              onSelect={() => {
-                if (a.href) router.push(a.href);
-                a.onSelect?.();
-              }}
-            >
-              {a.icon}
-              {a.label}
-            </DropdownMenuItem>
+            <div title={a.disabled ? a.disabledReason : undefined}>
+              <DropdownMenuItem
+                destructive={a.destructive}
+                disabled={a.disabled}
+                onSelect={() => {
+                  if (a.href) router.push(a.href);
+                  a.onSelect?.();
+                }}
+              >
+                {a.icon}
+                {a.label}
+              </DropdownMenuItem>
+            </div>
           </React.Fragment>
         ))}
       </DropdownMenuContent>
@@ -248,7 +254,7 @@ export function DataTable<T>({
                   <td
                     key={c.id}
                     className={cn(
-                      'h-[60px] px-4 align-middle text-body',
+                      'h-[var(--row-h)] px-4 align-middle text-body',
                       i === 0 && 'relative ps-5',
                       c.align === 'end' && 'text-end',
                       c.hideBelow && hide[c.hideBelow],

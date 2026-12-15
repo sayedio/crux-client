@@ -7,6 +7,7 @@
 /* contrast-checked set from the design plan, not an automatic inversion. */
 /* ------------------------------------------------------------------ */
 :root {
+  --row-h: 60px;
   color-scheme: light;
   --canvas: #f3f5f8;
   --surface: #ffffff;
@@ -403,4 +404,8 @@
   [data-print-hide] {
     display: none !important;
   }
+}
+
+html[data-density='compact'] {
+  --row-h: 46px;
 }

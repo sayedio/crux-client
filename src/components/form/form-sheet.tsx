@@ -70,7 +70,7 @@ export function FormSheet({
               <Button
                 type="submit"
                 form={formId}
-                variant={zone === 'scrub' ? 'scrub' : 'ceil'}
+                variant={zone === 'scrub' ? 'scrub' : zone === 'ink' ? 'primary' : 'ceil'}
                 loading={isSubmitting}
               >
                 {submitLabel}

@@ -17,7 +17,7 @@ Crux Doctor Tracker is a secure admin portal for managing doctors and the patien
 |---|---|
 | Live API | https://crux-api-pro.vercel.app |
 | Stack | Next.js 16 (App Router, React 19, React Compiler), TypeScript, Tailwind CSS 4, TanStack Query 5, nuqs, react-hook-form + Zod, Radix, Recharts |
-| Tests | 52 unit and component tests (Vitest), 46 end to end and accessibility tests (Playwright + axe) |
+| Tests | 62 unit and component tests (Vitest), 46 end to end and accessibility tests (Playwright + axe) |
 
 ### What you can do
 

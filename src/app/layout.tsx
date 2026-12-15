@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Atkinson_Hyperlegible_Next } from 'next/font/google';
 import { NuqsAdapter } from 'nuqs/adapters/next/app';
 import { ThemeProvider } from 'next-themes';
+import { ConnectionNotice } from '@/components/feedback/connection-notice';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { DensityApplier } from '@/lib/density';
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <TooltipProvider>{children}</TooltipProvider>
               <Toaster />
               <DensityApplier />
+              <ConnectionNotice />
             </NuqsAdapter>
           </QueryProvider>
         </ThemeProvider>

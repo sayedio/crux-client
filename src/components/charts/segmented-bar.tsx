@@ -12,22 +12,23 @@ export interface Segment {
 }
 
 /**
- * One tall bar split into parts, with the share printed inside each part that is wide enough and a
- * legend that always carries label and count, so color is never the only signal.
+ * One bar split into parts with a 2px gap between them, the share printed inside each part that is
+ * wide enough, and a legend that always carries label, count and share, so color is never the only
+ * signal.
  */
 export function SegmentedBar({ segments, unit }: { segments: Segment[]; unit: string }) {
   const visible = segments.filter((s) => s.value > 0);
   return (
-    <div className="flex h-full flex-col gap-7">
+    <div className="flex h-full flex-col gap-5">
       <div
         role="img"
         aria-label={segments.map((s) => `${s.label}: ${formatNumber(s.value)} ${unit}`).join(', ')}
-        className="flex h-20 shrink-0 gap-0.5 overflow-hidden rounded-control"
+        className="flex h-8 shrink-0 gap-[2px] overflow-hidden rounded-[7px]"
       >
         {visible.map((s) => (
           <div
             key={s.key}
-            className="grid min-w-1.5 place-items-center text-label font-bold text-[#0F141B]"
+            className="tnum grid min-w-1.5 place-items-center text-caption font-bold text-[#0F141B]"
             style={{ flex: `${s.value} 1 0`, backgroundColor: s.color }}
           >
             {s.share >= 0.1 ? `${Math.round(s.share * 100)}%` : null}
@@ -40,12 +41,12 @@ export function SegmentedBar({ segments, unit }: { segments: Segment[]; unit: st
             <>
               <span
                 aria-hidden
-                className="size-3 shrink-0 rounded-[3px]"
+                className="size-2.5 shrink-0 rounded-full"
                 style={{ backgroundColor: s.color }}
               />
               <span className="flex-1 text-body">{s.label}</span>
               <span className="tnum text-label">{formatNumber(s.value)}</span>
-              <span className="tnum w-12 text-end text-body text-ink-muted">
+              <span className="tnum w-12 text-end text-label font-normal text-ink-muted">
                 {(s.share * 100).toFixed(1)}%
               </span>
             </>
@@ -55,7 +56,7 @@ export function SegmentedBar({ segments, unit }: { segments: Segment[]; unit: st
               {s.href ? (
                 <Link
                   href={asRoute(s.href)}
-                  className="-mx-2 flex items-center gap-3 rounded-control px-2 py-2 hover:bg-surface-2"
+                  className="-mx-2 flex items-center gap-3 rounded-[7px] px-2 py-2 transition-colors hover:bg-surface-2"
                 >
                   {row}
                 </Link>

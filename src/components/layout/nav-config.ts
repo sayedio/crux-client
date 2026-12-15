@@ -28,10 +28,31 @@ export const SETTINGS_NAV: NavItem = {
   hotkey: 'S',
 };
 
-export const zoneStyles: Record<NavZone, { chip: string; active: string; stripe: string; text: string }> = {
-  ink: { chip: 'bg-ink', active: 'bg-surface-2 text-ink', stripe: 'bg-ink', text: 'text-ink' },
-  ceil: { chip: 'bg-ceil', active: 'bg-ceil-tint text-ceil', stripe: 'bg-ceil', text: 'text-ceil' },
-  scrub: { chip: 'bg-scrub', active: 'bg-scrub-tint text-scrub', stripe: 'bg-scrub', text: 'text-scrub' },
+export const zoneStyles: Record<
+  NavZone,
+  { chip: string; active: string; stripe: string; text: string; tile: string }
+> = {
+  ink: {
+    chip: 'bg-ink',
+    active: 'bg-surface-2 text-ink',
+    stripe: 'bg-ink',
+    text: 'text-ink',
+    tile: 'bg-ink text-canvas',
+  },
+  ceil: {
+    chip: 'bg-ceil',
+    active: 'bg-ceil-tint text-ceil',
+    stripe: 'bg-ceil',
+    text: 'text-ceil',
+    tile: 'bg-ceil text-on-zone',
+  },
+  scrub: {
+    chip: 'bg-scrub',
+    active: 'bg-scrub-tint text-scrub',
+    stripe: 'bg-scrub',
+    text: 'text-scrub',
+    tile: 'bg-scrub text-on-zone',
+  },
 };
 
 export function isActive(pathname: string, href: string): boolean {

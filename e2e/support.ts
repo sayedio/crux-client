@@ -23,6 +23,8 @@ export const account = (role: Role) => ACCOUNTS[role];
 export async function signIn(page: Page, role: Role = 'admin'): Promise<void> {
   const { email, password } = ACCOUNTS[role];
   await page.goto('/login');
+  // Wait for hydration, so the click runs the React handler rather than a native form submit.
+  await settle(page);
   await page.getByLabel('Email', { exact: true }).fill(email);
   await page.getByLabel('Password', { exact: true }).fill(password);
   await page.getByRole('button', { name: /sign in/i }).click();

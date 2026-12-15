@@ -1,12 +1,18 @@
 'use client';
 
-import { CalendarRange } from 'lucide-react';
 import { parseAsStringLiteral, useQueryState } from 'nuqs';
 import * as React from 'react';
-import { Select } from '@/components/ui/select';
-import { DASHBOARD_RANGES, RANGE_LABELS, type DashboardRange } from './queries';
+import { SegmentedControl } from '@/components/ui/segmented-control';
+import { DASHBOARD_RANGES, type DashboardRange } from './queries';
 
 const parser = parseAsStringLiteral(DASHBOARD_RANGES).withDefault('30d');
+
+const SHORT: Record<DashboardRange, string> = {
+  '7d': '7 days',
+  '30d': '30 days',
+  '90d': '90 days',
+  '12m': '12 months',
+};
 
 /** The date range lives in the URL (`?range=`) and re-renders the server prefetch when it changes. */
 export function RangeSelect({ onPendingChange }: { onPendingChange?: (pending: boolean) => void }) {
@@ -18,15 +24,11 @@ export function RangeSelect({ onPendingChange }: { onPendingChange?: (pending: b
   }, [isPending, onPendingChange]);
 
   return (
-    <div className="flex items-center gap-2">
-      <CalendarRange className="size-4 text-ink-muted" aria-hidden />
-      <Select
-        aria-label="Date range"
-        value={range}
-        onValueChange={(v) => void setRange(v === '30d' ? null : (v as DashboardRange))}
-        options={DASHBOARD_RANGES.map((r) => ({ value: r, label: RANGE_LABELS[r] }))}
-        className="w-48"
-      />
-    </div>
+    <SegmentedControl
+      aria-label="Date range"
+      value={range}
+      onValueChange={(v) => void setRange(v === '30d' ? null : v)}
+      options={DASHBOARD_RANGES.map((r) => ({ value: r, label: SHORT[r] }))}
+    />
   );
 }

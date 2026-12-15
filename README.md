@@ -11,7 +11,7 @@ Crux Doctor Tracker is my submission for the Doctor Tracker full-stack assessmen
 
 ## Description
 
-Crux Doctor Tracker is a secure admin portal for managing doctors and the patients they care for: fast search and filters over thousands of records, a many-to-many care roster with full history, and a dashboard that turns the census into decisions. It is designed like hospital signage: Doctors, Patients and the Dashboard each have their own color zone, so people always know where they are. Light and dark themes are both designed, and every screen works from a phone to a wide monitor.
+Crux Doctor Tracker is a secure admin portal for managing doctors and the patients they care for: fast search and filters over thousands of records, a many-to-many care roster with full history, and a dashboard that shows where care is stretched. The interface is calm and clinical on purpose. Doctors are always blue and patients always green, so people know where they are at a glance, and every screen is designed in light and dark, from a phone to a wide monitor.
 
 | | |
 |---|---|
@@ -21,13 +21,14 @@ Crux Doctor Tracker is a secure admin portal for managing doctors and the patien
 
 ### What you can do
 
-- **Sign in** with secure cookie sessions. Every route is protected, and an expired session is refreshed silently.
-- **Doctors:** search, filter (specialization, hospital, status, date added, patient count), sort and paginate. Create and edit in a side sheet. Open a doctor to see their roster, add a new patient straight onto it, link an existing patient, or remove a patient with Undo.
+- **Start at the landing page.** `/` explains the product in one screen and offers "Sign in", or "Open the dashboard" when you already have a session.
+- **Sign in** with secure cookie sessions. Every portal route is protected, and an expired session is refreshed silently.
+- **Dashboard:** four live totals (doctors, patients with a 30 day trend, critical patients, patients without a doctor), patient intake against its average, the severity mix, each doctor's caseload against the average, the patient profile by care status and age, conditions, specializations and recent activity. Pick 7 days, 30 days, 90 days or 12 months. Every chart has a table view, and every number links to the list it counts.
+- **Doctors:** search, filter (specialization, hospital, status, date added, patient count), sort and paginate. Create and edit in a side sheet. Open a doctor to see their caseload and roster, add a new patient straight onto it, link an existing patient, or remove a patient with Undo.
 - **Patients:** the same list tools plus condition, severity, care status, sex, age, doctor and "no doctor yet" filters. Create, edit and delete. Open a patient to see their care details, their doctors and a history timeline.
-- **Dashboard:** a one-sentence census, patient intake over time, severity mix, patients per doctor, doctor workload, conditions, specializations and recent activity. Every chart has a table view, and every number links to the list it counts.
-- **Settings:** profile and password, display density, user management (super admin), vocabularies for conditions and specializations, and the activity log.
+- **Settings:** profile and password, theme and table density, user management (super admin), vocabularies for conditions and specializations, and the activity log.
 - **Keyboard:** `Ctrl K` command palette, `/` to search, `g` then `h`, `d`, `p`, `s` to jump, `n` to add, `?` for help.
-- **Accessibility:** WCAG 2.2 AA target, verified by automated axe scans of every page in both themes.
+- **Accessibility:** WCAG 2.2 AA target, verified by automated axe scans of every page in both themes. Set in Atkinson Hyperlegible Next, a typeface made for low-vision readers, so a 0 never reads as an O in a patient code.
 
 ## Setup guide
 
@@ -76,7 +77,7 @@ NEXT_PUBLIC_DEMO_ACCOUNTS=[{"label":"Admin demo","email":"admin@example.com","pa
 | `pnpm typecheck` / `pnpm lint` | `tsc --noEmit` and ESLint |
 | `pnpm test` | Unit and component tests (Vitest, jsdom) |
 | `pnpm e2e` | Playwright end to end and axe accessibility scans. Set `BASE_URL` to test a running server, otherwise it starts `pnpm dev` |
-| `pnpm screenshots` | Regenerates every image in `docs/screenshots` |
+| `pnpm screenshots` | Regenerates the images in `docs/screenshots` |
 
 The e2e suite signs in with the demo accounts. Override them with `E2E_ADMIN_EMAIL`, `E2E_ADMIN_PASSWORD`, `E2E_VIEWER_EMAIL`, `E2E_VIEWER_PASSWORD`, `E2E_SUPER_ADMIN_EMAIL` and `E2E_SUPER_ADMIN_PASSWORD`.
 
@@ -111,7 +112,7 @@ flowchart LR
 
 **Sign in.** The form validates with the same Zod schema the API uses (a vendored copy of the shared contract in `src/shared`). It fetches a CSRF token, posts the credentials, and the API answers with three httpOnly cookies (`dt_at` access, `dt_rt` refresh, `dt_csrf`). The client also sets a readable `dt_sess` marker so the proxy can tell "was signed in" from "never signed in".
 
-**Opening a list.** `proxy.ts` checks the access cookie before any page renders. Signed out visitors go to `/login?next=...`. If the access token expired but the marker exists, the proxy bounces through `/session/refresh`, which rotates the tokens and returns to the same URL. The page is a Server Component: it reads the filters from the URL with nuqs, prefetches the list with the user's cookies, and sends the result down as dehydrated TanStack Query state. The first paint already contains the table, and the client takes over without a second request.
+**Opening a list.** `proxy.ts` checks the access cookie before any page renders. The landing page at `/` is the only public page besides sign in; signed out visitors to any portal route go to `/login?next=...`. If the access token expired but the marker exists, the proxy bounces through `/session/refresh`, which rotates the tokens and returns to the same URL. The page is a Server Component: it reads the filters from the URL with nuqs, prefetches the list with the user's cookies, and sends the result down as dehydrated TanStack Query state. The first paint already contains the table, and the client takes over without a second request.
 
 **Changing something.** A mutation (create, edit, delete, link, unlink) goes to `/api/v1/...` on the same origin, which Next.js rewrites to the API. The response is the standard envelope. On success the relevant queries are invalidated by key (lists, facets, dashboard panels), so the dashboard and every list stay consistent. Failures map to the form: field errors on the field, a `409 VERSION_CONFLICT` opens a "changed by someone else" dialog, and network errors show a retry state.
 
@@ -119,9 +120,9 @@ flowchart LR
 
 ```
 src/
-  app/            routes: (auth)/login, (portal)/dashboard, doctors, patients, settings, session/refresh
+  app/            routes: / (landing), (auth)/login, (portal)/dashboard, doctors, patients, settings, session/refresh
   components/     ui (primitives), data (table, filters), charts, form, feedback, layout
-  features/       one folder per domain: api, queries, mutations, views, search params
+  features/       one folder per domain: api, queries, mutations, views, search params (plus marketing for the landing page)
   lib/            api client, query client, url-state parsers, formatters, security (CSP)
   hooks/          hotkeys, media query, debounced value, chart theme
   shared/         vendored Zod contract and DTO types from the API
@@ -167,75 +168,37 @@ Trade-offs, stated honestly: all browser traffic reaches the API from the web se
 
 ## Visual evidence
 
-Captured by `pnpm screenshots` (Playwright) at desktop 1440x900 and mobile 390x844, in light and dark.
+Captured by `pnpm screenshots` (Playwright) at desktop 1440x900 and mobile 390x844. A curated set: each image shows something the others do not.
 
-### Sign in
+### Landing page and sign in
 
-| Desktop light | Desktop dark |
-|---|---|
-| ![Sign in, desktop, light](docs/screenshots/login-desktop-light.png) | ![Sign in, desktop, dark](docs/screenshots/login-desktop-dark.png) |
+![Landing page, desktop, light](docs/screenshots/landing-desktop-light.png)
 
-| Mobile light | Mobile dark |
-|---|---|
-| <img src="docs/screenshots/login-mobile-light.png" alt="Sign in, mobile, light" width="260"> | <img src="docs/screenshots/login-mobile-dark.png" alt="Sign in, mobile, dark" width="260"> |
+![Sign in, desktop, light](docs/screenshots/login-desktop-light.png)
 
 ### Dashboard
 
 ![Dashboard, desktop, light](docs/screenshots/dashboard-desktop-light.png)
+
 ![Dashboard, desktop, dark](docs/screenshots/dashboard-desktop-dark.png)
 
-| Mobile light | Mobile dark |
-|---|---|
-| <img src="docs/screenshots/dashboard-mobile-light.png" alt="Dashboard, mobile, light" width="260"> | <img src="docs/screenshots/dashboard-mobile-dark.png" alt="Dashboard, mobile, dark" width="260"> |
+### Doctor and patient pages
 
-### Doctors
+![Doctor detail with caseload and roster, desktop, light](docs/screenshots/doctor-detail-desktop-light.png)
 
-| Desktop light | Desktop dark |
-|---|---|
-| ![Doctors, desktop, light](docs/screenshots/doctors-desktop-light.png) | ![Doctors, desktop, dark](docs/screenshots/doctors-desktop-dark.png) |
+![Patient detail with care, doctors and history, desktop, light](docs/screenshots/patient-detail-desktop-light.png)
 
-| Mobile light | Mobile dark |
-|---|---|
-| <img src="docs/screenshots/doctors-mobile-light.png" alt="Doctors, mobile, light" width="260"> | <img src="docs/screenshots/doctors-mobile-dark.png" alt="Doctors, mobile, dark" width="260"> |
+### Patients list with filters open, and the add-patient sheet
 
-### Doctor detail
+![Patients filtered to high and critical with the care status filter open, desktop, dark](docs/screenshots/patients-desktop-dark.png)
 
-![Doctor detail, desktop, light](docs/screenshots/doctor-detail-desktop-light.png)
-![Doctor detail, desktop, dark](docs/screenshots/doctor-detail-desktop-dark.png)
+![Add patient sheet, part filled, desktop, light](docs/screenshots/add-patient-desktop-light.png)
 
-| Mobile light | Mobile dark |
-|---|---|
-| <img src="docs/screenshots/doctor-detail-mobile-light.png" alt="Doctor detail, mobile, light" width="260"> | <img src="docs/screenshots/doctor-detail-mobile-dark.png" alt="Doctor detail, mobile, dark" width="260"> |
+### Mobile
 
-### Patients, with filters open
-
-| Desktop light | Desktop dark |
-|---|---|
-| ![Patients, desktop, light](docs/screenshots/patients-desktop-light.png) | ![Patients, desktop, dark](docs/screenshots/patients-desktop-dark.png) |
-
-| Mobile light | Mobile dark |
-|---|---|
-| <img src="docs/screenshots/patients-mobile-light.png" alt="Patients, mobile, light" width="260"> | <img src="docs/screenshots/patients-mobile-dark.png" alt="Patients, mobile, dark" width="260"> |
-
-### Patient detail
-
-| Desktop light | Desktop dark |
-|---|---|
-| ![Patient detail, desktop, light](docs/screenshots/patient-detail-desktop-light.png) | ![Patient detail, desktop, dark](docs/screenshots/patient-detail-desktop-dark.png) |
-
-| Mobile light | Mobile dark |
-|---|---|
-| <img src="docs/screenshots/patient-detail-mobile-light.png" alt="Patient detail, mobile, light" width="260"> | <img src="docs/screenshots/patient-detail-mobile-dark.png" alt="Patient detail, mobile, dark" width="260"> |
-
-### Add patient
-
-| Desktop light | Desktop dark |
-|---|---|
-| ![Add patient, desktop, light](docs/screenshots/add-patient-desktop-light.png) | ![Add patient, desktop, dark](docs/screenshots/add-patient-desktop-dark.png) |
-
-| Mobile light | Mobile dark |
-|---|---|
-| <img src="docs/screenshots/add-patient-mobile-light.png" alt="Add patient, mobile, light" width="260"> | <img src="docs/screenshots/add-patient-mobile-dark.png" alt="Add patient, mobile, dark" width="260"> |
+| Dashboard, light | Patients with filters, light | Doctor detail, dark |
+|---|---|---|
+| <img src="docs/screenshots/dashboard-mobile-light.png" alt="Dashboard, mobile, light" width="240"> | <img src="docs/screenshots/patients-mobile-light.png" alt="Patients with the filter sheet open, mobile, light" width="240"> | <img src="docs/screenshots/doctor-detail-mobile-dark.png" alt="Doctor detail, mobile, dark" width="240"> |
 
 ## Testing
 

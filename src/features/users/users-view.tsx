@@ -180,7 +180,7 @@ export function UsersView() {
       </div>
 
       <div className="panel overflow-hidden">
-        <div className="border-b border-line p-4 sm:p-5">
+        <div className="border-b border-line p-3 sm:px-4">
           <FilterBar
             search={{
               value: url.q,

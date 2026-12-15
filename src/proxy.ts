@@ -46,7 +46,8 @@ export function proxy(request: NextRequest) {
   const live = hasLiveAccessToken(request.cookies.get(ACCESS_COOKIE)?.value);
   const wasSignedIn = request.cookies.get(SESSION_MARKER)?.value === '1';
 
-  if (pathname.startsWith('/session/')) return pass(request);
+  // The landing page is public. It reads the session marker itself to choose its call to action.
+  if (pathname === '/' || pathname.startsWith('/session/')) return pass(request);
 
   if (pathname === '/login') {
     if (live) {

@@ -25,6 +25,7 @@ import { ConfirmDialog } from '@/components/feedback/confirm-dialog';
 import { EmptyState } from '@/components/feedback/empty-state';
 import { ErrorState } from '@/components/feedback/error-state';
 import { SignBand } from '@/components/layout/sign-band';
+import { Avatar } from '@/components/ui/avatar';
 import { Button, IconButton } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -178,7 +179,7 @@ export function DoctorDetailView({ doctorId, tz }: { doctorId: string; tz: strin
       mobile: 'title',
       sortKey: { asc: 'name', desc: '-name' },
       cell: (p) => (
-        <NameCell code={p.code}>
+        <NameCell code={p.code} name={p.name} zone="scrub">
           <RowLink href={asRoute(`/patients/${p.id}`)}>{p.name}</RowLink>
         </NameCell>
       ),
@@ -267,6 +268,8 @@ export function DoctorDetailView({ doctorId, tz }: { doctorId: string; tz: strin
       <SignBand
         zone="ceil"
         title={withDoctorPrefix(doctor.name)}
+        parent={{ href: asRoute('/doctors'), label: 'Doctors' }}
+        leading={<Avatar name={doctor.name} zone="ceil" size="lg" />}
         fetching={detail.isFetching && !detail.isLoading}
         actions={
           <>
@@ -318,8 +321,8 @@ export function DoctorDetailView({ doctorId, tz }: { doctorId: string; tz: strin
           </>
         }
       >
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-          <span className="tnum text-body text-ink-muted">{doctor.code}</span>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 md:ps-[62px]">
+          <span className="tnum text-label font-normal text-ink-muted">{doctor.code}</span>
           <Tag zone="ceil">{doctor.specialization.label}</Tag>
           <StatusDot status={doctor.status} />
         </div>
@@ -387,8 +390,8 @@ export function DoctorDetailView({ doctorId, tz }: { doctorId: string; tz: strin
         </section>
 
         <section ref={rosterRef} aria-labelledby="roster-heading" className="panel min-w-0 overflow-hidden">
-          <div className="border-b border-line p-4 sm:p-5">
-            <div className="mb-4 flex items-baseline gap-3">
+          <div className="border-b border-line p-3 sm:px-4">
+            <div className="mb-3 flex items-baseline gap-2.5 px-1 pt-1">
               <h2 id="roster-heading" className="text-title-3">
                 Patients
               </h2>

@@ -44,7 +44,7 @@ export function Select({
         aria-invalid={invalid || undefined}
         className={cn(
           controlClass,
-          'flex h-11 items-center justify-between gap-2 px-3 text-start data-[placeholder]:text-ink-muted',
+          'flex h-10 items-center justify-between gap-2 px-3 text-start data-[placeholder]:text-ink-muted',
           className,
         )}
         {...aria}
@@ -67,7 +67,7 @@ export function Select({
                 value={o.value}
                 disabled={o.disabled}
                 className={cn(
-                  'relative flex min-h-10 cursor-pointer select-none items-center gap-2 rounded-control py-2 pe-8 ps-3 text-body outline-none',
+                  'relative flex min-h-9 cursor-pointer select-none items-center gap-2 rounded-[7px] py-1.5 pe-8 ps-2.5 text-body outline-none',
                   'data-[highlighted]:bg-surface-2 data-[disabled]:opacity-45',
                 )}
               >

@@ -3,20 +3,20 @@ import { AlertCircle } from 'lucide-react';
 import { cn } from '@/lib/cn';
 
 const controlBase = [
-  'w-full rounded-control border bg-surface text-input text-ink transition-colors duration-[120ms]',
-  'placeholder:text-ink-muted/80',
-  'border-line-strong hover:border-ink-muted',
-  'focus-visible:border-focus focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-focus',
+  'w-full rounded-control border bg-surface text-input text-ink shadow-card transition-[border-color,box-shadow] duration-[120ms]',
+  'placeholder:text-ink-muted/75',
+  'border-line-strong/80 hover:border-line-strong',
+  'focus-visible:border-focus focus-visible:shadow-[0_0_0_3px_color-mix(in_srgb,var(--focus)_22%,transparent)] focus-visible:outline-none',
   'disabled:cursor-not-allowed disabled:bg-surface-2 disabled:opacity-70',
-  'aria-[invalid=true]:border-danger aria-[invalid=true]:focus-visible:outline-danger',
-  'data-[invalid=true]:border-danger data-[invalid=true]:focus-visible:outline-danger',
+  'aria-[invalid=true]:border-danger',
+  'data-[invalid=true]:border-danger',
 ];
 
 export const controlClass = cn(controlBase);
 
 export const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(
   function Input({ className, type = 'text', ...props }, ref) {
-    return <input ref={ref} type={type} className={cn(controlClass, 'h-11 px-3', className)} {...props} />;
+    return <input ref={ref} type={type} className={cn(controlClass, 'h-10 px-3', className)} {...props} />;
   },
 );
 

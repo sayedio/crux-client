@@ -6,26 +6,29 @@ import { cn } from '@/lib/cn';
 export const buttonVariants = cva(
   [
     'relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-control',
-    'font-semibold text-label transition-colors duration-[120ms]',
-    'disabled:pointer-events-none disabled:opacity-45',
+    'font-semibold text-label transition-[background-color,color,box-shadow,transform] duration-[120ms]',
+    'active:translate-y-px disabled:pointer-events-none disabled:opacity-45',
     '[&_svg]:size-4 [&_svg]:shrink-0',
   ],
   {
     variants: {
       variant: {
-        primary: 'bg-ink text-canvas hover:bg-ink/85 active:bg-ink/75',
-        ceil: 'bg-ceil text-on-zone hover:bg-ceil/90 active:bg-ceil/80',
-        scrub: 'bg-scrub text-on-zone hover:bg-scrub/90 active:bg-scrub/80',
-        secondary: 'border border-line-strong bg-surface text-ink hover:bg-surface-2 active:bg-surface-2/70',
-        ghost: 'text-ink hover:bg-surface-2 active:bg-surface-2/70',
-        danger: 'bg-danger text-on-zone hover:bg-danger/90 active:bg-danger/80',
+        primary:
+          'bg-ink text-canvas shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_1px_2px_rgb(16_24_40/0.18)] hover:bg-ink/88',
+        ceil: 'bg-ceil text-on-zone shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_1px_2px_rgb(16_24_40/0.16)] hover:bg-ceil/92',
+        scrub:
+          'bg-scrub text-on-zone shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_1px_2px_rgb(16_24_40/0.16)] hover:bg-scrub/92',
+        secondary:
+          'border border-line bg-surface text-ink shadow-card hover:border-line-strong/60 hover:bg-surface-2',
+        ghost: 'text-ink-muted hover:bg-surface-2 hover:text-ink',
+        danger: 'bg-danger text-on-zone shadow-[inset_0_1px_0_rgb(255_255_255/0.14)] hover:bg-danger/90',
         'danger-ghost': 'text-danger hover:bg-danger-tint',
       },
       size: {
-        sm: 'h-8 px-3',
-        md: 'h-10 px-4',
-        lg: 'h-12 px-6 text-input',
-        icon: 'size-10',
+        sm: 'h-8 px-2.5 text-caption [&_svg]:size-3.5',
+        md: 'h-9 px-3.5',
+        lg: 'h-11 px-5 text-body',
+        icon: 'size-9',
         'icon-sm': 'size-8',
       },
     },

@@ -173,7 +173,7 @@ export function PatientsView() {
       mobile: 'title',
       sortKey: { asc: 'name', desc: '-name' },
       cell: (p) => (
-        <NameCell code={p.code}>
+        <NameCell code={p.code} name={p.name} zone="scrub">
           <RowLink href={asRoute(`/patients/${p.id}`)}>{p.name}</RowLink>
         </NameCell>
       ),
@@ -183,7 +183,12 @@ export function PatientsView() {
       header: 'Age',
       hideBelow: 'md',
       mobile: 'subtitle',
-      cell: (p) => <span className="tnum">{formatAge(p.age)}</span>,
+      cell: (p) => (
+        <span className="tnum">
+          <span className="md:hidden">Age </span>
+          {formatAge(p.age)}
+        </span>
+      ),
     },
     {
       id: 'gender',
@@ -273,7 +278,7 @@ export function PatientsView() {
       />
 
       <section aria-label="Patient directory" className="panel overflow-hidden">
-        <div className="border-b border-line p-4 sm:p-5">
+        <div className="border-b border-line p-3 sm:px-4">
           <FilterBar
             search={{
               value: url.q,

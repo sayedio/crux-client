@@ -112,7 +112,7 @@ export function ActivityView() {
       <p className="text-body text-ink-muted">Every change and sign-in, newest first.</p>
 
       <div className="panel overflow-hidden">
-        <div className="flex flex-wrap items-end gap-3 border-b border-line p-4 sm:p-5">
+        <div className="flex flex-wrap items-end gap-3 border-b border-line p-3 sm:px-4">
           <div className="w-full sm:w-52">
             <label htmlFor="activity-entity" className="mb-1.5 block text-label">
               Record type

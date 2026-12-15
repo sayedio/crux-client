@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowDownUp, ChevronDown, Search, SlidersHorizontal, X } from 'lucide-react';
+import { ArrowDownUp, ChevronDown, Plus, Search, SlidersHorizontal, X } from 'lucide-react';
 import * as React from 'react';
 import { Button } from '@/components/ui/button';
 import {
@@ -46,7 +46,7 @@ export function SearchInput({ value, onChange, placeholder, label, className }: 
   return (
     <div className={cn('relative', className)}>
       <Search
-        className="pointer-events-none absolute start-3.5 top-1/2 size-[18px] -translate-y-1/2 text-ink-muted"
+        className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-ink-muted"
         aria-hidden
       />
       <input
@@ -65,9 +65,9 @@ export function SearchInput({ value, onChange, placeholder, label, className }: 
           }
         }}
         className={cn(
-          'h-11 w-full rounded-control border border-line-strong bg-surface ps-11 pe-10 text-input text-ink transition-colors duration-[120ms]',
-          'placeholder:text-ink-muted/80 hover:border-ink-muted',
-          'focus-visible:border-focus focus-visible:outline-2 focus-visible:outline-focus',
+          'h-9 w-full rounded-control border border-line-strong/80 bg-surface ps-9 pe-9 text-input text-ink shadow-card transition-[border-color,box-shadow] duration-[120ms]',
+          'placeholder:text-ink-muted/75 hover:border-line-strong',
+          'focus-visible:border-focus focus-visible:shadow-[0_0_0_3px_color-mix(in_srgb,var(--focus)_22%,transparent)] focus-visible:outline-none',
           '[&::-webkit-search-cancel-button]:hidden',
         )}
       />
@@ -79,7 +79,7 @@ export function SearchInput({ value, onChange, placeholder, label, className }: 
             setLocal('');
             onChange('');
           }}
-          className="absolute end-2 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-control text-ink-muted hover:bg-surface-2 hover:text-ink"
+          className="absolute end-1.5 top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded-[6px] text-ink-muted hover:bg-surface-2 hover:text-ink"
         >
           <X className="size-4" aria-hidden />
         </button>
@@ -108,10 +108,11 @@ function SortMenu({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="secondary" className="h-11 shrink-0">
+        <Button variant="ghost" size="sm" className="h-8 shrink-0 text-label">
           <ArrowDownUp />
-          <span className="text-ink-muted">Sort:</span> {current?.label ?? 'Default'}
-          <ChevronDown className="text-ink-muted" />
+          <span className="font-normal">Sort</span>
+          <span className="text-ink">{current?.label ?? 'Default'}</span>
+          <ChevronDown />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent>
@@ -144,21 +145,27 @@ function FilterTrigger({ spec }: { spec: FilterSpec }) {
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button
-          variant="secondary"
-          className={cn('h-11 shrink-0', spec.activeCount > 0 && 'border-ink bg-surface-2')}
+        <button
+          type="button"
+          className={cn(
+            'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-label transition-colors duration-[120ms]',
+            spec.activeCount > 0
+              ? 'border-ink/20 bg-surface-3/70 text-ink hover:bg-surface-3'
+              : 'border-dashed border-line-strong/70 text-ink-muted hover:border-line-strong hover:text-ink',
+          )}
         >
+          {spec.activeCount > 0 ? null : <Plus className="size-3.5" aria-hidden />}
           {spec.label}
           {spec.activeCount > 0 && (
-            <span className="tnum grid h-5 min-w-5 place-items-center rounded-full bg-ink px-1.5 text-caption font-bold text-canvas">
+            <span className="tnum grid h-[18px] min-w-[18px] place-items-center rounded-full bg-ink px-1 text-[11px] font-bold text-canvas">
               {spec.activeCount}
             </span>
           )}
-          <ChevronDown className="text-ink-muted" />
-        </Button>
+          <ChevronDown className="size-3.5 opacity-60" aria-hidden />
+        </button>
       </PopoverTrigger>
-      <PopoverContent className="p-4" style={{ width: spec.width ?? 300 }}>
-        <p className="mb-3 text-label text-ink-muted">{spec.label}</p>
+      <PopoverContent align="start" className="p-3" style={{ width: spec.width ?? 300 }}>
+        <p className="mb-2.5 px-1 text-label text-ink">{spec.label}</p>
         {spec.content}
       </PopoverContent>
     </Popover>
@@ -173,11 +180,18 @@ export function FilterBar({ search, filters, sort, onClearAll, resultCount, clas
 
   return (
     <div className={cn('flex flex-col gap-3', className)}>
-      <div className="flex flex-wrap items-center gap-2.5">
-        <SearchInput {...search} className="min-w-0 flex-1 basis-full sm:basis-72 md:max-w-md" />
+      <div className="flex flex-wrap items-center gap-2">
+        <SearchInput {...search} className="min-w-0 flex-1 basis-full sm:basis-64 md:max-w-[300px]" />
+
+        {/* Desktop: one trigger per filter, on the same row as search */}
+        <div className="hidden flex-wrap items-center gap-1.5 md:flex">
+          {filters.map((f) => (
+            <FilterTrigger key={f.id} spec={f} />
+          ))}
+        </div>
 
         {/* Mobile: one button, one sheet */}
-        <Button variant="secondary" className="h-11 flex-1 md:hidden" onClick={() => setSheetOpen(true)}>
+        <Button variant="secondary" className="flex-1 md:hidden" onClick={() => setSheetOpen(true)}>
           <SlidersHorizontal />
           Filters
           {activeCount > 0 && (
@@ -194,13 +208,6 @@ export function FilterBar({ search, filters, sort, onClearAll, resultCount, clas
         )}
       </div>
 
-      {/* Desktop: one trigger per filter */}
-      <div className="hidden flex-wrap items-center gap-2.5 md:flex">
-        {filters.map((f) => (
-          <FilterTrigger key={f.id} spec={f} />
-        ))}
-      </div>
-
       {hasAny && (
         <ul className="flex flex-wrap items-center gap-2" aria-label="Active filters">
           {chips.map((chip) => (
@@ -209,7 +216,7 @@ export function FilterBar({ search, filters, sort, onClearAll, resultCount, clas
                 type="button"
                 onClick={chip.onRemove}
                 aria-label={`Remove filter ${chip.label}`}
-                className="inline-flex h-8 items-center gap-1.5 rounded-full bg-surface-2 ps-3 pe-2 text-label text-ink hover:bg-line"
+                className="inline-flex h-7 items-center gap-1.5 rounded-full bg-ceil-tint/70 ps-2.5 pe-1.5 text-caption font-semibold text-ink hover:bg-surface-3"
               >
                 {chip.label}
                 <X className="size-3.5 text-ink-muted" aria-hidden />
@@ -220,7 +227,7 @@ export function FilterBar({ search, filters, sort, onClearAll, resultCount, clas
             <button
               type="button"
               onClick={onClearAll}
-              className="h-8 rounded-control px-2.5 text-label text-ink-muted underline-offset-4 hover:text-ink hover:underline"
+              className="h-7 rounded-control px-2 text-caption font-semibold text-ink-muted underline-offset-4 hover:text-ink hover:underline"
             >
               Clear all
             </button>

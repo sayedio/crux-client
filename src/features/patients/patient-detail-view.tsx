@@ -160,6 +160,8 @@ export function PatientDetailView({ patientId }: { patientId: string }) {
       <SignBand
         zone="scrub"
         title={patient.name}
+        parent={{ href: asRoute('/patients'), label: 'Patients' }}
+        leading={<Avatar name={patient.name} zone="scrub" size="lg" />}
         fetching={detail.isFetching && !detail.isLoading}
         actions={
           <>
@@ -176,8 +178,8 @@ export function PatientDetailView({ patientId }: { patientId: string }) {
           </>
         }
       >
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-body">
-          <span className="tnum text-ink-muted">{patient.code}</span>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-body md:ps-[62px]">
+          <span className="tnum text-label font-normal text-ink-muted">{patient.code}</span>
           <span>
             <span className="text-ink-muted">Age </span>
             <span className="tnum">{formatAge(patient.age, patient.dateOfBirth)}</span>

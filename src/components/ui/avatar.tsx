@@ -9,7 +9,12 @@ const tone: Record<AvatarZone, string> = {
   ink: 'bg-ink text-canvas',
 };
 
-const dims = { sm: 'size-7 text-[11px]', md: 'size-9 text-label', lg: 'size-12 text-title-3' } as const;
+const dims = {
+  xs: 'size-6 text-[10px]',
+  sm: 'size-7 text-[11px]',
+  md: 'size-8 text-[12px]',
+  lg: 'size-12 text-[15px]',
+} as const;
 
 interface AvatarProps {
   name: string;
@@ -25,7 +30,7 @@ export function Avatar({ name, zone = 'ceil', size = 'md', className }: AvatarPr
       role="img"
       aria-label={name}
       className={cn(
-        'inline-grid shrink-0 place-items-center rounded-full font-bold',
+        'inline-grid shrink-0 place-items-center rounded-full font-semibold tracking-[0.02em]',
         tone[zone],
         dims[size],
         className,

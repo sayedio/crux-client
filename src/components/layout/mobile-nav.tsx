@@ -13,11 +13,11 @@ import { UserMenu } from './user-menu';
 export function MobileTopbar({ onOpenPalette }: { onOpenPalette: () => void }) {
   const pathname = usePathname();
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-line bg-surface px-4 md:hidden">
+    <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-line bg-canvas/85 px-4 backdrop-blur-md md:hidden">
       <Link href="/dashboard" aria-label="Crux Doctor Tracker, go to dashboard" className="rounded-control">
         <Logo variant="mark" height={28} decorative />
       </Link>
-      <p className="min-w-0 flex-1 truncate text-title-3">{titleForPath(pathname)}</p>
+      <p className="min-w-0 flex-1 truncate text-[15px] font-semibold">{titleForPath(pathname)}</p>
       <IconButton label="Search" onClick={onOpenPalette}>
         <Search />
       </IconButton>
@@ -32,7 +32,7 @@ export function MobileTabBar() {
   return (
     <nav
       aria-label="Sections"
-      className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-3 gap-1 border-t border-line bg-surface px-2 pt-1.5 pb-[max(8px,env(safe-area-inset-bottom))] md:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-3 gap-1 border-t border-line bg-surface/90 px-2 pt-1.5 pb-[max(8px,env(safe-area-inset-bottom))] backdrop-blur-md md:hidden"
     >
       {ZONE_NAV.map((item) => {
         const active = isActive(pathname, item.href);
@@ -44,18 +44,16 @@ export function MobileTabBar() {
             href={item.href}
             aria-current={active ? 'page' : undefined}
             className={cn(
-              'relative flex h-14 flex-col items-center justify-center gap-0.5 overflow-hidden rounded-control text-caption font-semibold',
-              active ? styles.active : 'text-ink-muted',
+              'flex h-14 flex-col items-center justify-center gap-1 rounded-control text-[11px] font-semibold',
+              active ? 'text-ink' : 'text-ink-muted',
             )}
           >
             <span
               aria-hidden
-              className={cn(
-                'absolute inset-x-3 top-0 h-[3px] rounded-b-full',
-                active ? styles.chip : 'bg-transparent',
-              )}
-            />
-            <Icon className="size-5" strokeWidth={1.75} aria-hidden />
+              className={cn('grid h-7 w-12 place-items-center rounded-full', active ? styles.tile : '')}
+            >
+              <Icon className="size-[18px]" strokeWidth={1.8} />
+            </span>
             {item.label}
           </Link>
         );

@@ -42,11 +42,11 @@ export function Pagination({ pagination, noun, onPageChange, onPerPageChange, cl
   return (
     <div
       className={cn(
-        'flex flex-col items-center gap-3 border-t border-line px-4 py-3 sm:flex-row sm:justify-between sm:px-5',
+        'flex flex-col items-center gap-3 border-t border-line px-4 py-2.5 sm:flex-row sm:justify-between sm:px-5',
         className,
       )}
     >
-      <p aria-live="polite" className="tnum text-body text-ink-muted">
+      <p aria-live="polite" className="tnum text-label font-normal text-ink-muted">
         Showing {formatNumber(first)} to {formatNumber(last)} of {formatNumber(total)}{' '}
         {total === 1 ? noun.singular : noun.plural}
       </p>
@@ -98,12 +98,12 @@ export function Pagination({ pagination, noun, onPageChange, onPerPageChange, cl
               ) : (
                 <Button
                   key={n}
-                  variant={n === page ? 'primary' : 'ghost'}
+                  variant={n === page ? 'secondary' : 'ghost'}
                   size="icon-sm"
                   aria-label={`Page ${n}`}
                   aria-current={n === page ? 'page' : undefined}
                   onClick={() => onPageChange(n)}
-                  className="tnum"
+                  className={cn('tnum text-label', n === page && 'text-ink')}
                 >
                   {n}
                 </Button>
@@ -131,7 +131,7 @@ export function Pagination({ pagination, noun, onPageChange, onPerPageChange, cl
         </nav>
 
         <div className="hidden items-center gap-2 sm:flex">
-          <label htmlFor="per-page" className="text-body text-ink-muted">
+          <label htmlFor="per-page" className="text-label font-normal text-ink-muted">
             Per page
           </label>
           <Select
@@ -139,7 +139,7 @@ export function Pagination({ pagination, noun, onPageChange, onPerPageChange, cl
             value={String(perPage)}
             onValueChange={(v) => onPerPageChange(Number(v))}
             options={PAGE_SIZES.map((s) => ({ value: s, label: s }))}
-            className="h-9 w-[84px]"
+            className="h-8 w-[76px]"
           />
         </div>
       </div>

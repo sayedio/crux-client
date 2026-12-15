@@ -12,7 +12,7 @@ describe('SeverityMeter', () => {
   ] as [Severity, string, number][])('names %s and fills %i of 4 segments', (level, label, rank) => {
     render(<SeverityMeter level={level} />);
     const meter = screen.getByRole('img', { name: `Severity: ${label} (${rank} of 4)` });
-    const filled = Array.from(meter.children).filter((el) => !el.className.includes('bg-line'));
+    const filled = Array.from(meter.children).filter((el) => !el.className.includes('bg-surface-3'));
     expect(filled).toHaveLength(rank);
     expect(screen.getByText(label)).toBeInTheDocument();
   });

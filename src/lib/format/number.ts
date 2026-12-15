@@ -23,3 +23,8 @@ export function describeChange(current: number, previous: number): string {
   if (Number(rounded) === 0) return 'the same as';
   return change > 0 ? `up ${rounded}%` : `down ${rounded}%`;
 }
+
+const decimalFmt = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
+
+/** `7.2`, `191.3`, `12`: one decimal at most, for averages and ratios. */
+export const formatDecimal = (value: number): string => decimalFmt.format(value);

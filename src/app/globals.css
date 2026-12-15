@@ -7,66 +7,81 @@
 /* contrast-checked set from the design plan, not an automatic inversion. */
 /* ------------------------------------------------------------------ */
 :root {
-  --row-h: 60px;
+  --row-h: 56px;
   color-scheme: light;
-  --canvas: #f3f5f8;
+  /* Surfaces: a cool clinical grey canvas, white working surfaces, two sunken steps. */
+  --canvas: #f4f5f7;
   --surface: #ffffff;
-  --surface-2: #eaeef3;
-  --ink: #18202b;
-  --ink-muted: #5a6576;
-  --line: #dce1e8;
-  --line-strong: #8a94a5;
+  --surface-2: #f1f3f6;
+  --surface-3: #e7eaef;
+  --ink: #111a27;
+  --ink-muted: #5d6676;
+  --ink-faint: #8a93a1;
+  --line: #e6e9ee;
+  --line-strong: #8a93a1;
   --ceil: #3e5299;
-  --ceil-tint: #e8ecf7;
+  --ceil-tint: #edf0fa;
   --scrub: #17705c;
-  --scrub-tint: #e2f1ec;
+  --scrub-tint: #e6f3ee;
   --focus: #3e5299;
   --danger: #b42318;
-  --danger-tint: #fdecea;
+  --danger-tint: #fdeeec;
+  --warn: #9a5b07;
+  --warn-tint: #fdf3e2;
   --on-zone: #ffffff;
 
   --chart-1: #1f8a70;
   --chart-2: #4f66b0;
   --chart-3: #c07a1c;
   --chart-4: #b0527e;
-  --chart-grid: #e7ebf0;
-  --chart-axis: #c2c8d2;
+  --chart-grid: #eceff3;
+  --chart-axis: #d5dae1;
+  --chart-ghost: #e3e7ed;
 
   --sev-low: #0aac23;
   --sev-moderate: #fbb315;
   --sev-high: #f18a59;
   --sev-critical: #dc3c3d;
 
-  --shadow-float: 0 16px 40px -16px rgb(16 24 40 / 0.3);
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04), 0 1px 1px rgb(16 24 40 / 0.02);
+  --shadow-raised: 0 1px 2px rgb(16 24 40 / 0.05), 0 8px 24px -12px rgb(16 24 40 / 0.14);
+  --shadow-float: 0 20px 48px -20px rgb(16 24 40 / 0.35), 0 2px 6px rgb(16 24 40 / 0.06);
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
 }
 
 [data-theme='dark'] {
   color-scheme: dark;
-  --canvas: #0f141b;
-  --surface: #161c25;
-  --surface-2: #1d2531;
-  --ink: #e7ecf3;
-  --ink-muted: #97a3b5;
-  --line: #2a3442;
-  --line-strong: #6b778c;
+  --canvas: #0c1118;
+  --surface: #131a23;
+  --surface-2: #1a222d;
+  --surface-3: #222c39;
+  --ink: #e8edf4;
+  --ink-muted: #98a3b3;
+  --ink-faint: #6f7b8d;
+  --line: #222b37;
+  --line-strong: #5e6a7c;
   --ceil: #9aabf0;
-  --ceil-tint: #1f2a47;
+  --ceil-tint: #1c2540;
   --scrub: #4fc2a8;
-  --scrub-tint: #14322b;
+  --scrub-tint: #12302a;
   --focus: #9aabf0;
   --danger: #ff8a80;
   --danger-tint: #3a1d1b;
-  --on-zone: #0f141b;
+  --warn: #e3a54a;
+  --warn-tint: #33260f;
+  --on-zone: #0c1118;
 
   --chart-1: #2fa886;
   --chart-2: #7f93dc;
   --chart-3: #c98a35;
   --chart-4: #d0719f;
-  --chart-grid: #263040;
-  --chart-axis: #3a4555;
+  --chart-grid: #1f2833;
+  --chart-axis: #344051;
+  --chart-ghost: #283241;
 
-  --shadow-float: 0 16px 40px -12px rgb(0 0 0 / 0.6);
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.02) inset, 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-raised: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 10px 28px -14px rgb(0 0 0 / 0.7);
+  --shadow-float: 0 24px 56px -20px rgb(0 0 0 / 0.75), 0 2px 6px rgb(0 0 0 / 0.35);
 }
 
 @theme inline {
@@ -75,8 +90,10 @@
   --color-canvas: var(--canvas);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-ceil: var(--ceil);
@@ -85,6 +102,8 @@
   --color-scrub-tint: var(--scrub-tint);
   --color-danger: var(--danger);
   --color-danger-tint: var(--danger-tint);
+  --color-warn: var(--warn);
+  --color-warn-tint: var(--warn-tint);
   --color-on-zone: var(--on-zone);
   --color-focus: var(--focus);
   --color-sev-low: var(--sev-low);
@@ -95,62 +114,70 @@
   --radius-control: 8px;
   --radius-panel: 14px;
   --radius-overlay: 16px;
+
+  --shadow-card: var(--shadow-card);
+  --shadow-raised: var(--shadow-raised);
 }
 
-/* Type scale. Mobile sizes are applied by the media query below. */
+/* Type scale. One family (Atkinson Hyperlegible Next), set tight for data and generous for prose. */
 @theme {
-  --text-display: 3rem;
-  --text-display--line-height: 3.25rem;
-  --text-display--letter-spacing: -0.02em;
-  --text-display--font-weight: 800;
+  --text-display: 3.75rem;
+  --text-display--line-height: 3.875rem;
+  --text-display--letter-spacing: -0.035em;
+  --text-display--font-weight: 700;
 
-  --text-census: 1.875rem;
-  --text-census--line-height: 2.5rem;
-  --text-census--letter-spacing: -0.01em;
-  --text-census--font-weight: 500;
+  --text-figure: 2rem;
+  --text-figure--line-height: 2.25rem;
+  --text-figure--letter-spacing: -0.03em;
+  --text-figure--font-weight: 650;
 
-  --text-title-1: 1.9375rem;
-  --text-title-1--line-height: 2.25rem;
-  --text-title-1--letter-spacing: -0.015em;
-  --text-title-1--font-weight: 750;
+  --text-census: 1.125rem;
+  --text-census--line-height: 1.75rem;
 
-  --text-title-2: 1.5rem;
-  --text-title-2--line-height: 1.875rem;
-  --text-title-2--letter-spacing: -0.01em;
-  --text-title-2--font-weight: 700;
+  --text-title-1: 1.625rem;
+  --text-title-1--line-height: 2rem;
+  --text-title-1--letter-spacing: -0.022em;
+  --text-title-1--font-weight: 680;
 
-  --text-title-3: 1.1875rem;
-  --text-title-3--line-height: 1.625rem;
-  --text-title-3--letter-spacing: -0.005em;
-  --text-title-3--font-weight: 700;
+  --text-title-2: 1.25rem;
+  --text-title-2--line-height: 1.75rem;
+  --text-title-2--letter-spacing: -0.015em;
+  --text-title-2--font-weight: 650;
 
-  --text-body-lg: 1.0625rem;
-  --text-body-lg--line-height: 1.6875rem;
+  --text-title-3: 0.9375rem;
+  --text-title-3--line-height: 1.375rem;
+  --text-title-3--letter-spacing: -0.006em;
+  --text-title-3--font-weight: 650;
 
-  --text-body: 0.9375rem;
+  --text-body-lg: 1rem;
+  --text-body-lg--line-height: 1.625rem;
+
+  --text-body: 0.875rem;
   --text-body--line-height: 1.375rem;
 
-  --text-input: 1rem;
-  --text-input--line-height: 1.5rem;
+  --text-input: 0.875rem;
+  --text-input--line-height: 1.25rem;
 
-  --text-label: 0.875rem;
-  --text-label--line-height: 1.25rem;
-  --text-label--letter-spacing: 0.005em;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.125rem;
   --text-label--font-weight: 600;
 
-  --text-caption: 0.8125rem;
-  --text-caption--line-height: 1.125rem;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
   --text-caption--letter-spacing: 0.005em;
 }
 
 @media (max-width: 767px) {
   :root {
-    --text-display: 2.125rem;
-    --text-display--line-height: 2.5rem;
-    --text-census: 1.375rem;
-    --text-census--line-height: 1.875rem;
-    --text-title-1: 1.5625rem;
-    --text-title-1--line-height: 1.875rem;
+    --text-display: 2.5rem;
+    --text-display--line-height: 2.75rem;
+    --text-figure: 1.625rem;
+    --text-figure--line-height: 2rem;
+    --text-title-1: 1.375rem;
+    --text-title-1--line-height: 1.75rem;
+    /* 16px inputs stop iOS from zooming on focus. */
+    --text-input: 1rem;
+    --text-input--line-height: 1.5rem;
   }
 }
 
@@ -228,6 +255,7 @@
   background: var(--surface);
   border-radius: var(--radius-panel);
   border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
 }
 
 @utility float {
@@ -240,21 +268,22 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  height: 26px;
-  padding-inline: 12px 12px;
-  padding-inline-start: 22px;
+  height: 22px;
+  padding-inline: 8px 9px;
+  padding-inline-start: 18px;
   border-radius: 999px;
-  font-size: var(--text-label);
+  font-size: var(--text-caption);
   line-height: 1;
   font-weight: 600;
+  letter-spacing: 0.005em;
   white-space: nowrap;
   &::before {
     content: '';
     position: absolute;
-    inset-inline-start: 8px;
+    inset-inline-start: 7px;
     top: 50%;
-    width: 6px;
-    height: 6px;
+    width: 5px;
+    height: 5px;
     border-radius: 999px;
     translate: 0 -50%;
     background: var(--surface);
@@ -407,5 +436,20 @@
 }
 
 html[data-density='compact'] {
-  --row-h: 46px;
+  --row-h: 44px;
+}
+
+/* The landing page's one orchestrated moment: the product preview settles into place on load. */
+@keyframes landing-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.landing-rise {
+  animation: landing-rise 700ms var(--ease-out) 120ms both;
 }

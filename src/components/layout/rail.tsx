@@ -19,18 +19,19 @@ function RailLink({ item }: { item: NavItem }) {
       href={item.href}
       aria-current={active ? 'page' : undefined}
       className={cn(
-        'relative flex h-16 w-full flex-col items-center justify-center gap-1 overflow-hidden rounded-control text-caption font-semibold transition-colors duration-[120ms]',
-        active ? styles.active : 'text-ink-muted hover:bg-surface-2 hover:text-ink',
+        'group flex h-[60px] w-full flex-col items-center justify-center gap-1 rounded-control text-[11px] font-semibold transition-colors duration-[120ms]',
+        active ? 'text-ink' : 'text-ink-muted hover:text-ink',
       )}
     >
       <span
         aria-hidden
         className={cn(
-          'absolute inset-y-0 start-0 w-1 rounded-e-full',
-          active ? styles.chip : 'bg-transparent',
+          'grid h-8 w-11 place-items-center rounded-[9px] transition-colors duration-[120ms]',
+          active ? styles.tile : 'group-hover:bg-surface-3/70',
         )}
-      />
-      <Icon className="size-5" strokeWidth={1.75} aria-hidden />
+      >
+        <Icon className="size-[18px]" strokeWidth={1.8} />
+      </span>
       {item.label}
     </Link>
   );
@@ -41,7 +42,7 @@ export function Rail({ onOpenPalette }: { onOpenPalette: () => void }) {
   return (
     <aside
       aria-label="Primary"
-      className="fixed inset-y-0 start-0 z-30 hidden w-[76px] flex-col items-center border-e border-line bg-surface px-2 py-4 md:flex lg:hidden"
+      className="fixed inset-y-0 start-0 z-30 hidden w-[76px] flex-col items-center border-e border-line bg-canvas px-2 py-4 md:flex lg:hidden"
     >
       <Link
         href="/dashboard"

@@ -3,8 +3,8 @@ import { test, type Page } from '@playwright/test';
 import { chooseOption, pickDate, setTheme, settle, signIn } from './support';
 
 /**
- * Captures the README "Visual Evidence" set: seven views at desktop (1440x900) and mobile (390x844),
- * in light and dark, into docs/screenshots/{page}-{viewport}-{theme}.png.
+ * Captures the README "Visual Evidence" set into docs/screenshots/{view}-{viewport}-{theme}.png.
+ * A curated set rather than every view in every mode: each image shows something the others do not.
  *
  *   pnpm screenshots
  */
@@ -17,93 +17,113 @@ const VIEWPORTS = {
 
 type ViewportName = keyof typeof VIEWPORTS;
 type Theme = 'light' | 'dark';
+type View =
+  'landing' | 'login' | 'dashboard' | 'doctor-detail' | 'patients' | 'patient-detail' | 'add-patient';
 
-async function shot(page: Page, name: string, viewport: ViewportName, theme: Theme, fullPage = false) {
+/** Which views to capture in each viewport and theme. */
+const PLAN: { viewport: ViewportName; theme: Theme; views: View[] }[] = [
+  {
+    viewport: 'desktop',
+    theme: 'light',
+    views: ['landing', 'login', 'dashboard', 'doctor-detail', 'patient-detail', 'add-patient'],
+  },
+  { viewport: 'desktop', theme: 'dark', views: ['dashboard', 'patients'] },
+  { viewport: 'mobile', theme: 'light', views: ['dashboard', 'patients'] },
+  { viewport: 'mobile', theme: 'dark', views: ['doctor-detail'] },
+];
+
+const FULL_PAGE: ReadonlySet<View> = new Set(['dashboard', 'doctor-detail', 'patient-detail']);
+const PUBLIC: ReadonlySet<View> = new Set(['landing', 'login']);
+
+async function shot(page: Page, name: View, viewport: ViewportName, theme: Theme) {
   await page.waitForTimeout(700);
   const file = path.join(OUT, `${name}-${viewport}-${theme}.png`);
-  if (fullPage && viewport === 'desktop') {
-    // The sidebar is pinned to the viewport, so stretch it to the page height for a full-page capture.
-    const height = await page.evaluate(() => document.documentElement.scrollHeight);
-    await page.addStyleTag({
-      content: `aside[aria-label="Primary"] { height: ${height}px !important; bottom: auto !important; }`,
-    });
-    await page.screenshot({ path: file, fullPage: true });
+  // Mobile shows one screen, as a phone would; desktop detail views capture the whole page.
+  if (viewport === 'mobile' || !FULL_PAGE.has(name)) {
+    await page.screenshot({ path: file });
     return;
   }
-  await page.screenshot({ path: file, fullPage });
+  // Grow the viewport to the page height and let the layout settle before capturing. A plain
+  // fullPage capture resizes mid-shot and catches the responsive charts before they re-measure.
+  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  await page.setViewportSize({ width: VIEWPORTS[viewport].width, height });
+  await page.waitForTimeout(800);
+  await page.screenshot({ path: file });
+  await page.setViewportSize(VIEWPORTS[viewport]);
 }
 
-for (const viewport of Object.keys(VIEWPORTS) as ViewportName[]) {
-  for (const theme of ['light', 'dark'] as const) {
-    test.describe(`screenshots ${viewport} ${theme}`, () => {
-      test.use({
-        viewport: VIEWPORTS[viewport],
-        colorScheme: theme,
-        deviceScaleFactor: viewport === 'mobile' ? 2 : 1,
-        isMobile: viewport === 'mobile',
-        hasTouch: viewport === 'mobile',
-        reducedMotion: 'reduce',
-      });
-
-      test.beforeEach(async ({ page }) => {
-        await setTheme(page, theme);
-      });
-
-      test('login', async ({ page }) => {
-        await page.goto('/login');
-        await settle(page);
-        await shot(page, 'login', viewport, theme);
-      });
-
-      test('portal views', async ({ page }) => {
-        test.setTimeout(180_000);
-        await signIn(page, 'admin');
-
-        await page.goto('/dashboard');
-        await settle(page);
-        await page.waitForTimeout(1200);
-        await shot(page, 'dashboard', viewport, theme, true);
-
-        await page.goto('/doctors');
-        await settle(page);
-        await shot(page, 'doctors', viewport, theme);
-
-        await page.goto('/doctors?sort=-activePatientCount&status=ACTIVE');
-        await settle(page);
-        await page.locator('a[href^="/doctors/"]:visible').first().click();
-        await page.waitForURL(/\/doctors\/[^/]+$/);
-        await settle(page);
-        await shot(page, 'doctor-detail', viewport, theme, true);
-
-        // Patients with the filters open.
-        await page.goto('/patients?severity=HIGH,CRITICAL');
-        await settle(page);
-        if (viewport === 'desktop') {
-          await page.getByRole('button', { name: /^Care status/ }).click();
-        } else {
-          await page.getByRole('button', { name: /^Filters/ }).click();
-        }
-        await shot(page, 'patients', viewport, theme);
-        await page.keyboard.press('Escape');
-
-        await page.goto('/patients?q=Imran+Chowdhury');
-        await settle(page);
-        await page.locator('a[href^="/patients/"]:visible').first().click();
-        await page.waitForURL(/\/patients\/[^/]+$/);
-        await settle(page);
-        await shot(page, 'patient-detail', viewport, theme, true);
-
-        // The add-patient sheet, part filled.
-        await page.goto('/patients?sheet=new');
-        const sheet = page.getByRole('dialog');
-        await sheet.getByPlaceholder('Jane Doe').fill('Nadia Karim');
-        await pickDate(page, /date of birth/i, { year: 1991, month: 6, day: 12 });
-        await chooseOption(page, 'Sex', /female/i);
-        await sheet.getByPlaceholder('+880 1712 345678').fill('+8801712345678');
-        await chooseOption(page, 'Condition', /asthma/i);
-        await sheet.getByRole('radiogroup', { name: 'Severity' }).getByText('Moderate', { exact: true }).click();
-        await shot(page, 'add-patient', viewport, theme);
-      });
-    });
+async function open(page: Page, view: View, viewport: ViewportName) {
+  switch (view) {
+    case 'landing':
+      await page.goto('/');
+      break;
+    case 'login':
+      await page.goto('/login');
+      break;
+    case 'dashboard':
+      await page.goto('/dashboard');
+      await settle(page);
+      await page.waitForTimeout(1200);
+      return;
+    case 'doctor-detail':
+      await page.goto('/doctors?sort=-activePatientCount&status=ACTIVE');
+      await settle(page);
+      await page.locator('a[href^="/doctors/"]:visible').first().click();
+      await page.waitForURL(/\/doctors\/[^/]+$/);
+      break;
+    case 'patients':
+      await page.goto('/patients?severity=HIGH,CRITICAL');
+      await settle(page);
+      await page.getByRole('button', { name: viewport === 'desktop' ? /^Care status/ : /^Filters/ }).click();
+      return;
+    case 'patient-detail':
+      await page.goto('/patients?sort=-intakeDate');
+      await settle(page);
+      await page.locator('a[href^="/patients/"]:visible').first().click();
+      await page.waitForURL(/\/patients\/[^/]+$/);
+      break;
+    case 'add-patient': {
+      await page.goto('/patients?sheet=new');
+      const sheet = page.getByRole('dialog');
+      await sheet.getByPlaceholder('Jane Doe').fill('Nadia Karim');
+      await pickDate(page, /date of birth/i, { year: 1991, month: 6, day: 12 });
+      await chooseOption(page, 'Sex', /female/i);
+      await sheet.getByPlaceholder('+880 1712 345678').fill('+8801712345678');
+      await chooseOption(page, 'Condition', /asthma/i);
+      await sheet
+        .getByRole('radiogroup', { name: 'Severity' })
+        .getByText('Moderate', { exact: true })
+        .click();
+      return;
+    }
   }
+  await settle(page);
+}
+
+for (const { viewport, theme, views } of PLAN) {
+  test.describe(`screenshots ${viewport} ${theme}`, () => {
+    test.use({
+      viewport: VIEWPORTS[viewport],
+      colorScheme: theme,
+      deviceScaleFactor: viewport === 'mobile' ? 2 : 1,
+      isMobile: viewport === 'mobile',
+      hasTouch: viewport === 'mobile',
+      reducedMotion: 'reduce',
+    });
+
+    test('views', async ({ page }) => {
+      test.setTimeout(180_000);
+      await setTheme(page, theme);
+      let signedIn = false;
+      for (const view of views) {
+        if (!PUBLIC.has(view) && !signedIn) {
+          await signIn(page, 'admin');
+          signedIn = true;
+        }
+        await open(page, view, viewport);
+        await shot(page, view, viewport, theme);
+        await page.keyboard.press('Escape');
+      }
+    });
+  });
 }

@@ -33,7 +33,7 @@ export function SeverityMeter({ level, hideLabel, className }: SeverityMeterProp
           <span
             key={i}
             aria-hidden
-            className={cn('h-1.5 w-2.5 rounded-[2px]', i <= rank ? fill[level] : 'bg-line')}
+            className={cn('h-1.5 w-2.5 rounded-[2px]', i <= rank ? fill[level] : 'bg-surface-3')}
           />
         ))}
       </span>

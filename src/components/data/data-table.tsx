@@ -125,7 +125,7 @@ function SortHeader<T>({
       type="button"
       onClick={() => sort.onChange(state === 'asc' ? key.desc : key.asc)}
       className={cn(
-        '-mx-2 inline-flex h-8 items-center gap-1.5 rounded-control px-2 hover:bg-surface-2 hover:text-ink',
+        '-mx-2 inline-flex h-7 items-center gap-1 rounded-[6px] px-2 hover:bg-surface-3/70 hover:text-ink',
         state !== 'none' && 'text-ink',
         column.align === 'end' && 'flex-row-reverse',
       )}
@@ -201,94 +201,96 @@ export function DataTable<T>({
       className={cn('transition-opacity duration-150', isFetching && 'opacity-60', className)}
       aria-busy={isFetching || undefined}
     >
-      {/* md and up: a real table */}
-      <table className="hidden w-full border-collapse text-start md:table" onKeyDown={onKeyDown}>
-        <caption className="sr-only">{caption}</caption>
-        <thead>
-          <tr className="border-b border-line">
-            {columns.map((c) => (
-              <th
-                key={c.id}
-                scope="col"
-                style={c.width ? { width: c.width } : undefined}
-                aria-sort={
-                  c.sortKey && sort
-                    ? sort.value === c.sortKey.asc
-                      ? 'ascending'
-                      : sort.value === c.sortKey.desc
-                        ? 'descending'
-                        : 'none'
-                    : undefined
-                }
-                className={cn(
-                  'h-11 whitespace-nowrap px-4 text-label text-ink-muted first:ps-5',
-                  c.align === 'end' ? 'text-end' : 'text-start',
-                  c.hideBelow && hide[c.hideBelow],
-                )}
-              >
-                {c.sortKey && sort ? <SortHeader column={c} sort={sort} /> : c.header}
-              </th>
-            ))}
-            {rowActions && (
-              <th scope="col" className="w-14 pe-4">
-                <span className="sr-only">{actionsHeader}</span>
-              </th>
-            )}
-          </tr>
-        </thead>
-        <tbody>
-          {list.map((row) => {
-            const id = getRowId(row);
-            const href = getRowHref?.(row);
-            return (
-              <tr
-                key={id}
-                onClick={(e) => onRowClick(e, row)}
-                onMouseEnter={() => intent(row)}
-                onMouseLeave={() => clearTimeout(intentTimer.current)}
-                onFocus={() => intent(row)}
-                className={cn(
-                  'group relative border-b border-line last:border-b-0 transition-colors duration-100 hover:bg-surface-2/70 focus-within:bg-surface-2/70',
-                  href && 'cursor-pointer',
-                  removingId === id && 'opacity-40',
-                )}
-              >
-                {columns.map((c, i) => (
-                  <td
-                    key={c.id}
-                    className={cn(
-                      'h-[var(--row-h)] px-4 align-middle text-body',
-                      i === 0 && 'relative ps-5',
-                      c.align === 'end' && 'text-end',
-                      c.hideBelow && hide[c.hideBelow],
-                      c.className,
-                    )}
-                  >
-                    {i === 0 && (
-                      <span
-                        aria-hidden
-                        className={cn(
-                          'absolute inset-y-0 start-0 w-0.5 scale-y-0 transition-transform duration-100 group-hover:scale-y-100 group-focus-within:scale-y-100',
-                          stripe,
-                        )}
+      {/* md and up: a real table, scrolling sideways rather than overflowing the page */}
+      <div className="hidden overflow-x-auto md:block">
+        <table className="w-full min-w-[720px] border-collapse text-start" onKeyDown={onKeyDown}>
+          <caption className="sr-only">{caption}</caption>
+          <thead>
+            <tr className="border-b border-line">
+              {columns.map((c) => (
+                <th
+                  key={c.id}
+                  scope="col"
+                  style={c.width ? { width: c.width } : undefined}
+                  aria-sort={
+                    c.sortKey && sort
+                      ? sort.value === c.sortKey.asc
+                        ? 'ascending'
+                        : sort.value === c.sortKey.desc
+                          ? 'descending'
+                          : 'none'
+                      : undefined
+                  }
+                  className={cn(
+                    'h-10 whitespace-nowrap bg-surface-2/60 px-4 text-caption font-semibold text-ink-muted first:ps-5',
+                    c.align === 'end' ? 'text-end' : 'text-start',
+                    c.hideBelow && hide[c.hideBelow],
+                  )}
+                >
+                  {c.sortKey && sort ? <SortHeader column={c} sort={sort} /> : c.header}
+                </th>
+              ))}
+              {rowActions && (
+                <th scope="col" className="w-14 bg-surface-2/60 pe-4">
+                  <span className="sr-only">{actionsHeader}</span>
+                </th>
+              )}
+            </tr>
+          </thead>
+          <tbody>
+            {list.map((row) => {
+              const id = getRowId(row);
+              const href = getRowHref?.(row);
+              return (
+                <tr
+                  key={id}
+                  onClick={(e) => onRowClick(e, row)}
+                  onMouseEnter={() => intent(row)}
+                  onMouseLeave={() => clearTimeout(intentTimer.current)}
+                  onFocus={() => intent(row)}
+                  className={cn(
+                    'group relative border-b border-line last:border-b-0 transition-colors duration-100 hover:bg-surface-2/60 focus-within:bg-surface-2/60',
+                    href && 'cursor-pointer',
+                    removingId === id && 'opacity-40',
+                  )}
+                >
+                  {columns.map((c, i) => (
+                    <td
+                      key={c.id}
+                      className={cn(
+                        'h-[var(--row-h)] px-4 align-middle text-body',
+                        i === 0 && 'relative ps-5',
+                        c.align === 'end' && 'text-end',
+                        c.hideBelow && hide[c.hideBelow],
+                        c.className,
+                      )}
+                    >
+                      {i === 0 && (
+                        <span
+                          aria-hidden
+                          className={cn(
+                            'absolute inset-y-0 start-0 w-0.5 scale-y-0 transition-transform duration-100 group-hover:scale-y-100 group-focus-within:scale-y-100',
+                            stripe,
+                          )}
+                        />
+                      )}
+                      {c.cell(row)}
+                    </td>
+                  ))}
+                  {rowActions && (
+                    <td className="w-14 pe-4 text-end">
+                      <Actions
+                        actions={rowActions(row)}
+                        label={rowLabel ? `Actions for ${rowLabel(row)}` : 'Row actions'}
                       />
-                    )}
-                    {c.cell(row)}
-                  </td>
-                ))}
-                {rowActions && (
-                  <td className="w-14 pe-4 text-end">
-                    <Actions
-                      actions={rowActions(row)}
-                      label={rowLabel ? `Actions for ${rowLabel(row)}` : 'Row actions'}
-                    />
-                  </td>
-                )}
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+                    </td>
+                  )}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
 
       {/* below md: stacked rows, not cards */}
       <ul className="divide-y divide-line md:hidden" aria-label={caption} onKeyDown={onKeyDown}>
@@ -359,7 +361,10 @@ export function RowLink({
       href={href}
       data-row-link
       prefetch={prefetch ?? false}
-      className={cn('rounded-sm font-semibold text-ink hover:underline hover:underline-offset-4', className)}
+      className={cn(
+        'rounded-sm font-semibold text-ink decoration-line-strong underline-offset-4 hover:underline',
+        className,
+      )}
     >
       {children}
     </Link>

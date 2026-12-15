@@ -141,7 +141,7 @@ export function DoctorsView() {
       mobile: 'title',
       sortKey: { asc: 'name', desc: '-name' },
       cell: (d) => (
-        <NameCell code={d.code}>
+        <NameCell code={d.code} name={d.name} zone="ceil">
           <RowLink href={asRoute(`/doctors/${d.id}`)}>{withDoctorPrefix(d.name)}</RowLink>
         </NameCell>
       ),
@@ -243,7 +243,7 @@ export function DoctorsView() {
       />
 
       <section aria-label="Doctor directory" className="panel overflow-hidden">
-        <div className="border-b border-line p-4 sm:p-5">
+        <div className="border-b border-line p-3 sm:px-4">
           <FilterBar
             search={{
               value: url.q,

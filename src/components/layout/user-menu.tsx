@@ -43,8 +43,8 @@ export function UserMenu({ variant, className, align = 'end', side = 'bottom' }:
           // plus a hidden suffix. Only the avatar-only variant needs an explicit label.
           aria-label={variant === 'block' ? undefined : `Account menu for ${user.name}`}
           className={cn(
-            'flex items-center gap-3 rounded-control text-start transition-colors duration-[120ms] hover:bg-surface-2',
-            variant === 'block' ? 'w-full p-2' : 'rounded-full',
+            'flex items-center gap-2.5 rounded-control text-start transition-colors duration-[120ms] hover:bg-surface-2',
+            variant === 'block' ? 'w-full p-1.5' : 'rounded-full',
             className,
           )}
         >

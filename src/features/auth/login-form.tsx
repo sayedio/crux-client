@@ -83,9 +83,9 @@ export function LoginForm({ next, reason }: { next?: string | undefined; reason?
   const rememberMe = useWatch({ control, name: 'rememberMe' });
 
   return (
-    <div className="w-full max-w-[400px]">
-      <h1 className="text-title-2">Sign in</h1>
-      <p className="mt-1.5 text-body-lg text-ink-muted">Manage doctors and their patients.</p>
+    <div className="w-full max-w-[380px]">
+      <h1 className="text-title-1">Sign in</h1>
+      <p className="mt-1.5 text-body-lg text-ink-muted">Welcome back. Use your work email to continue.</p>
 
       {reason === 'expired' && (
         <p
@@ -97,7 +97,8 @@ export function LoginForm({ next, reason }: { next?: string | undefined; reason?
         </p>
       )}
 
-      <form onSubmit={onSubmit} noValidate className="mt-7 flex flex-col gap-5">
+      {/* method="post" keeps credentials out of the URL if someone submits before the page hydrates. */}
+      <form method="post" onSubmit={onSubmit} noValidate className="mt-8 flex flex-col gap-5">
         <Field label="Email" htmlFor="email" error={errors.email?.message}>
           <Input
             id="email"
@@ -152,7 +153,7 @@ export function LoginForm({ next, reason }: { next?: string | undefined; reason?
           </p>
         )}
 
-        <Button type="submit" size="lg" loading={isSubmitting} className="w-full">
+        <Button type="submit" size="lg" loading={isSubmitting} className="mt-1 w-full">
           Sign in
         </Button>
       </form>

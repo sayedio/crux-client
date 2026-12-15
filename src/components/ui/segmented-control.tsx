@@ -42,7 +42,7 @@ export function SegmentedControl<T extends string>({
       onValueChange={(v) => {
         if (v) onValueChange(v as T);
       }}
-      className={cn('inline-flex rounded-control border border-line-strong bg-surface p-0.5', className)}
+      className={cn('inline-flex rounded-[9px] bg-surface-3/70 p-[3px]', className)}
       {...aria}
     >
       {options.map((o) => (
@@ -51,9 +51,9 @@ export function SegmentedControl<T extends string>({
           value={o.value}
           aria-label={o.ariaLabel}
           className={cn(
-            'inline-flex items-center justify-center gap-1.5 rounded-[6px] px-3 text-label text-ink-muted transition-colors duration-[120ms]',
-            size === 'md' ? 'h-9 min-w-10' : 'h-7 min-w-8 px-2.5',
-            'hover:text-ink data-[state=on]:bg-ink data-[state=on]:text-canvas disabled:opacity-45',
+            'inline-flex items-center justify-center gap-1.5 rounded-[6px] px-3 text-label text-ink-muted transition-[background-color,color,box-shadow] duration-[120ms]',
+            size === 'md' ? 'h-8 min-w-9' : 'h-[26px] min-w-7 px-2 text-caption',
+            'hover:text-ink data-[state=on]:bg-surface data-[state=on]:text-ink data-[state=on]:shadow-[0_1px_2px_rgb(16_24_40/0.12),0_0_0_1px_var(--line)] disabled:opacity-45',
           )}
         >
           {o.label}

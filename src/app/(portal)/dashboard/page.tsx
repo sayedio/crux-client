@@ -34,7 +34,7 @@ export default async function DashboardPage({
   const qc = getServerQueryClient();
   const analytics = createAnalyticsApi(serverFetcher);
 
-  // Not awaited on purpose: the shell and the census paint first, and each panel streams in as its
+  // Not awaited on purpose: the shell and the totals paint first, and each panel streams in as its
   // own request resolves. Pending queries are dehydrated and finish on the client's side of the stream.
   void qc.prefetchQuery(summaryQuery(analytics, range, tz));
   void qc.prefetchQuery(trendsQuery(analytics, 'patients', range, tz));
@@ -42,6 +42,8 @@ export default async function DashboardPage({
   void qc.prefetchQuery(distributionQuery(analytics, 'severity'));
   void qc.prefetchQuery(distributionQuery(analytics, 'condition'));
   void qc.prefetchQuery(distributionQuery(analytics, 'specialization'));
+  void qc.prefetchQuery(distributionQuery(analytics, 'careStatus'));
+  void qc.prefetchQuery(distributionQuery(analytics, 'ageGroup'));
   if (canAudit) {
     void qc.prefetchQuery(auditFeedQuery(createAuditApi(serverFetcher), { limit: 60 }));
   } else {

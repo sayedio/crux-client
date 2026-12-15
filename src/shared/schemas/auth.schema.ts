@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { email } from './common.schema';
 
-/** 12–128 chars, at least one letter and one digit. (Email-local-part check happens in the service.) */
+/** 12 to 128 chars, at least one letter and one digit. (Email-local-part check happens in the service.) */
 export const passwordSchema = z
   .string()
   .min(12, { error: 'Use at least 12 characters' })

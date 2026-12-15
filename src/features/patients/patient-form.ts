@@ -72,7 +72,7 @@ export const patientToFormValues = (p: PatientDto): PatientFormValues => ({
 });
 
 /** Turns empty strings into the nulls and omissions the API contract expects. */
-export function normalizePatientValues(v: PatientFormValues): Record<string, unknown> {
+export function normalizePatientValues(v: PatientFormValues, withDoctors: boolean): Record<string, unknown> {
   const address = Object.fromEntries(
     Object.entries(v.address)
       .map(([k, val]) => [k, val.trim()] as const)
@@ -92,7 +92,8 @@ export function normalizePatientValues(v: PatientFormValues): Record<string, unk
     intakeDate: v.intakeDate || undefined,
     dischargedAt: v.careStatus === 'DISCHARGED' && v.dischargedAt ? v.dischargedAt : null,
     notes: v.notes.trim() === '' ? null : v.notes,
-    doctorIds: v.doctorIds,
+    // Only the Patients page can pick doctors. The other schemas are strict and reject the key.
+    ...(withDoctors ? { doctorIds: v.doctorIds } : {}),
   };
 }
 
@@ -106,7 +107,11 @@ export function patientResolver(withDoctors: boolean): Resolver<PatientFormValue
   const schema = withDoctors ? createPatientSchema : createPatientUnderDoctorSchema;
   const inner = zodResolver(schema as typeof createPatientSchema);
   return async (values, context, options) => {
-    const result = await inner(normalizePatientValues(values) as never, context, options as never);
+    const result = await inner(
+      normalizePatientValues(values, withDoctors) as never,
+      context,
+      options as never,
+    );
     if (result.errors) friendlyMessages(result.errors as Record<string, unknown>);
     return result as never;
   };

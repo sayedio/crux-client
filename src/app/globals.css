@@ -1,0 +1,406 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* ------------------------------------------------------------------ */
+/* Tokens. Light is "Day ward", dark is "Night shift". Values are the   */
+/* contrast-checked set from the design plan, not an automatic inversion. */
+/* ------------------------------------------------------------------ */
+:root {
+  color-scheme: light;
+  --canvas: #f3f5f8;
+  --surface: #ffffff;
+  --surface-2: #eaeef3;
+  --ink: #18202b;
+  --ink-muted: #5a6576;
+  --line: #dce1e8;
+  --line-strong: #8a94a5;
+  --ceil: #3e5299;
+  --ceil-tint: #e8ecf7;
+  --scrub: #17705c;
+  --scrub-tint: #e2f1ec;
+  --focus: #3e5299;
+  --danger: #b42318;
+  --danger-tint: #fdecea;
+  --on-zone: #ffffff;
+
+  --chart-1: #1f8a70;
+  --chart-2: #4f66b0;
+  --chart-3: #c07a1c;
+  --chart-4: #b0527e;
+  --chart-grid: #e7ebf0;
+  --chart-axis: #c2c8d2;
+
+  --sev-low: #0aac23;
+  --sev-moderate: #fbb315;
+  --sev-high: #f18a59;
+  --sev-critical: #dc3c3d;
+
+  --shadow-float: 0 16px 40px -16px rgb(16 24 40 / 0.3);
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --canvas: #0f141b;
+  --surface: #161c25;
+  --surface-2: #1d2531;
+  --ink: #e7ecf3;
+  --ink-muted: #97a3b5;
+  --line: #2a3442;
+  --line-strong: #6b778c;
+  --ceil: #9aabf0;
+  --ceil-tint: #1f2a47;
+  --scrub: #4fc2a8;
+  --scrub-tint: #14322b;
+  --focus: #9aabf0;
+  --danger: #ff8a80;
+  --danger-tint: #3a1d1b;
+  --on-zone: #0f141b;
+
+  --chart-1: #2fa886;
+  --chart-2: #7f93dc;
+  --chart-3: #c98a35;
+  --chart-4: #d0719f;
+  --chart-grid: #263040;
+  --chart-axis: #3a4555;
+
+  --shadow-float: 0 16px 40px -12px rgb(0 0 0 / 0.6);
+}
+
+@theme inline {
+  --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ceil: var(--ceil);
+  --color-ceil-tint: var(--ceil-tint);
+  --color-scrub: var(--scrub);
+  --color-scrub-tint: var(--scrub-tint);
+  --color-danger: var(--danger);
+  --color-danger-tint: var(--danger-tint);
+  --color-on-zone: var(--on-zone);
+  --color-focus: var(--focus);
+  --color-sev-low: var(--sev-low);
+  --color-sev-moderate: var(--sev-moderate);
+  --color-sev-high: var(--sev-high);
+  --color-sev-critical: var(--sev-critical);
+
+  --radius-control: 8px;
+  --radius-panel: 14px;
+  --radius-overlay: 16px;
+}
+
+/* Type scale. Mobile sizes are applied by the media query below. */
+@theme {
+  --text-display: 3rem;
+  --text-display--line-height: 3.25rem;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 800;
+
+  --text-census: 1.875rem;
+  --text-census--line-height: 2.5rem;
+  --text-census--letter-spacing: -0.01em;
+  --text-census--font-weight: 500;
+
+  --text-title-1: 1.9375rem;
+  --text-title-1--line-height: 2.25rem;
+  --text-title-1--letter-spacing: -0.015em;
+  --text-title-1--font-weight: 750;
+
+  --text-title-2: 1.5rem;
+  --text-title-2--line-height: 1.875rem;
+  --text-title-2--letter-spacing: -0.01em;
+  --text-title-2--font-weight: 700;
+
+  --text-title-3: 1.1875rem;
+  --text-title-3--line-height: 1.625rem;
+  --text-title-3--letter-spacing: -0.005em;
+  --text-title-3--font-weight: 700;
+
+  --text-body-lg: 1.0625rem;
+  --text-body-lg--line-height: 1.6875rem;
+
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.375rem;
+
+  --text-input: 1rem;
+  --text-input--line-height: 1.5rem;
+
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.25rem;
+  --text-label--letter-spacing: 0.005em;
+  --text-label--font-weight: 600;
+
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.125rem;
+  --text-caption--letter-spacing: 0.005em;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --text-display: 2.125rem;
+    --text-display--line-height: 2.5rem;
+    --text-census: 1.375rem;
+    --text-census--line-height: 1.875rem;
+    --text-title-1: 1.5625rem;
+    --text-title-1--line-height: 1.875rem;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                 */
+/* ------------------------------------------------------------------ */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    font-feature-settings: 'kern', 'liga';
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  [role='button'],
+  summary,
+  select {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--ceil-tint);
+    color: var(--ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Numbers line up in columns. */
+  .tnum,
+  table,
+  time {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Scrollbars that match the surfaces. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Component-level utilities that need pseudo-elements                  */
+/* ------------------------------------------------------------------ */
+@utility panel {
+  background: var(--surface);
+  border-radius: var(--radius-panel);
+  border: 1px solid var(--line);
+}
+
+@utility float {
+  box-shadow: var(--shadow-float);
+  border: 1px solid var(--line);
+}
+
+/* Wristband tag: a pill with a punched hole at the left end. */
+@utility wristband {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding-inline: 12px 12px;
+  padding-inline-start: 22px;
+  border-radius: 999px;
+  font-size: var(--text-label);
+  line-height: 1;
+  font-weight: 600;
+  white-space: nowrap;
+  &::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 8px;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    translate: 0 -50%;
+    background: var(--surface);
+  }
+}
+
+/* Slim scrollbar-free horizontal scroller (filter chips, tab bars). */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Interaction hooks used by overlays (Radix data-state). */
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes overlay-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes pop-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(2px) scale(0.99);
+  }
+}
+@keyframes sheet-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes sheet-out-right {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes progress-line {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+@keyframes dot-pulse {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+@keyframes skeleton {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+.anim-overlay[data-state='open'] {
+  animation: overlay-in 200ms var(--ease-out);
+}
+.anim-overlay[data-state='closed'] {
+  animation: overlay-out 160ms var(--ease-out) forwards;
+}
+.anim-pop[data-state='open'],
+.anim-pop[data-state='delayed-open'],
+.anim-pop[data-state='instant-open'] {
+  animation: pop-in 160ms var(--ease-out);
+}
+.anim-pop[data-state='closed'] {
+  animation: pop-out 120ms var(--ease-out) forwards;
+}
+.anim-sheet[data-state='open'] {
+  animation: sheet-in-right 240ms var(--ease-out);
+}
+.anim-sheet[data-state='closed'] {
+  animation: sheet-out-right 200ms var(--ease-out) forwards;
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--surface-2) 0%,
+    color-mix(in srgb, var(--surface-2), var(--surface) 55%) 50%,
+    var(--surface-2) 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton 1.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .wristband,
+  .panel,
+  .sign-band {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* Print: the doctor and patient pages can be printed without chrome. */
+@media print {
+  [data-print-hide] {
+    display: none !important;
+  }
+}

@@ -9,7 +9,7 @@ const tone: Record<AvatarZone, string> = {
   ink: 'bg-ink text-canvas',
 };
 
-const dims = { sm: 'size-7 text-caption', md: 'size-9 text-label', lg: 'size-12 text-title-3' } as const;
+const dims = { sm: 'size-7 text-[11px]', md: 'size-9 text-label', lg: 'size-12 text-title-3' } as const;
 
 interface AvatarProps {
   name: string;
@@ -40,12 +40,14 @@ interface AvatarStackProps {
   names: string[];
   zone?: AvatarZone;
   max?: number;
+  /** The real total when `names` is only a preview of it. */
+  total?: number;
   className?: string;
 }
 
-export function AvatarStack({ names, zone = 'ceil', max = 3, className }: AvatarStackProps) {
+export function AvatarStack({ names, zone = 'ceil', max = 3, total, className }: AvatarStackProps) {
   const shown = names.slice(0, max);
-  const extra = names.length - shown.length;
+  const extra = (total ?? names.length) - shown.length;
   return (
     <span className={cn('inline-flex items-center', className)}>
       {shown.map((n, i) => (
@@ -54,11 +56,11 @@ export function AvatarStack({ names, zone = 'ceil', max = 3, className }: Avatar
           name={n}
           zone={zone}
           size="sm"
-          className={cn('ring-2 ring-surface', i > 0 && '-ms-2')}
+          className={cn('ring-2 ring-surface', i > 0 && '-ms-1.5')}
         />
       ))}
       {extra > 0 && (
-        <span className="-ms-2 inline-grid size-7 place-items-center rounded-full bg-surface-2 text-caption font-bold text-ink-muted ring-2 ring-surface">
+        <span className="-ms-1.5 inline-grid size-7 place-items-center rounded-full bg-surface-2 text-caption font-bold text-ink-muted ring-2 ring-surface">
           +{extra}
         </span>
       )}

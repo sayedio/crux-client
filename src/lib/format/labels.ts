@@ -55,3 +55,8 @@ export const END_REASON_LABELS: Record<EndReason, string> = {
 export function toOptions<T extends string>(labels: Record<T, string>): { value: T; label: string }[] {
   return (Object.keys(labels) as T[]).map((value) => ({ value, label: labels[value] }));
 }
+
+export const BLOOD_GROUP_OPTIONS: { value: string; label: string }[] = [
+  ...['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'].map((g) => ({ value: g, label: g })),
+  { value: 'UNKNOWN', label: 'Unknown' },
+];

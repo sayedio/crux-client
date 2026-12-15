@@ -9,6 +9,7 @@ const controlBase = [
   'focus-visible:border-focus focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-focus',
   'disabled:cursor-not-allowed disabled:bg-surface-2 disabled:opacity-70',
   'aria-[invalid=true]:border-danger aria-[invalid=true]:focus-visible:outline-danger',
+  'data-[invalid=true]:border-danger data-[invalid=true]:focus-visible:outline-danger',
 ];
 
 export const controlClass = cn(controlBase);

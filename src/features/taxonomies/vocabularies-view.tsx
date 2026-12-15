@@ -177,6 +177,7 @@ function VocabularyList({ type }: { type: TaxonomyType }) {
             isFetching={list.isFetching}
             zone={copy.zone}
             rowActions={actionsFor}
+            rowLabel={(t) => t.label}
             empty={
               <EmptyState
                 zone={copy.zone}

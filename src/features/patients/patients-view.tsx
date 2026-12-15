@@ -310,6 +310,7 @@ export function PatientsView() {
                 onChange: (sort) => void setUrl({ sort: sort as PatientSort, page: 1 }),
               }}
               rowActions={actionsFor}
+              rowLabel={(p) => p.name}
               onRowIntent={(p) => void qc.prefetchQuery(patientDetailQuery(patientsApi, p.id))}
               removingId={deletePatient.isPending ? deletePatient.variables : null}
               empty={

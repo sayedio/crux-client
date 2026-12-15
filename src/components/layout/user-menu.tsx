@@ -39,19 +39,28 @@ export function UserMenu({ variant, className, align = 'end', side = 'bottom' }:
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          aria-label={`Account menu for ${user.name}`}
+          // The block variant already shows the name and role, so its accessible name is that text
+          // plus a hidden suffix. Only the avatar-only variant needs an explicit label.
+          aria-label={variant === 'block' ? undefined : `Account menu for ${user.name}`}
           className={cn(
             'flex items-center gap-3 rounded-control text-start transition-colors duration-[120ms] hover:bg-surface-2',
             variant === 'block' ? 'w-full p-2' : 'rounded-full',
             className,
           )}
         >
-          <Avatar name={user.name} zone="ink" size={variant === 'block' ? 'md' : 'md'} />
+          {variant === 'block' ? (
+            <span aria-hidden className="contents">
+              <Avatar name={user.name} zone="ink" size="md" />
+            </span>
+          ) : (
+            <Avatar name={user.name} zone="ink" size="md" />
+          )}
           {variant === 'block' && (
             <>
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-label text-ink">{user.name}</span>
                 <span className="block truncate text-caption text-ink-muted">{ROLE_LABELS[user.role]}</span>
+                <span className="sr-only">Account menu</span>
               </span>
               <ChevronsUpDown className="size-4 shrink-0 text-ink-muted" aria-hidden />
             </>

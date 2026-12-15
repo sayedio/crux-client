@@ -215,6 +215,7 @@ export function UsersView() {
                 onChange: (sort) => void setUrl({ sort: sort as UserSort, page: 1 }),
               }}
               rowActions={actionsFor}
+              rowLabel={(u) => u.name}
               empty={
                 <EmptyState
                   zone="ceil"

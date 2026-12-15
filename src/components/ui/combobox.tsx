@@ -147,7 +147,7 @@ export function Combobox(props: ComboboxProps) {
             )}
             {...(rest['aria-describedby'] ? { 'aria-describedby': rest['aria-describedby'] } : {})}
           >
-            <span className={cn('truncate', !triggerLabel && 'text-ink-muted/80')}>
+            <span className={cn('truncate', !triggerLabel && 'text-ink-muted')}>
               {triggerLabel ?? placeholder}
             </span>
             <ChevronsUpDown className="size-4 shrink-0 text-ink-muted" aria-hidden />

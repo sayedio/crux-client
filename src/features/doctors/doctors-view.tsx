@@ -279,6 +279,7 @@ export function DoctorsView() {
                 onChange: (sort) => void setUrl({ sort: sort as DoctorSort, page: 1 }),
               }}
               rowActions={actionsFor}
+              rowLabel={(d) => withDoctorPrefix(d.name)}
               onRowIntent={(d) => void qc.prefetchQuery(doctorDetailQuery(doctorsApi, d.id))}
               removingId={deleteDoctor.isPending ? deleteDoctor.variables : null}
               empty={

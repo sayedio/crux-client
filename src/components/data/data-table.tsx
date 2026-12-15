@@ -58,6 +58,8 @@ interface DataTableProps<T> {
   isFetching?: boolean;
   sort?: { value: string; onChange: (value: string) => void };
   rowActions?: (row: T) => RowAction[];
+  /** Names a row for its actions menu, so assistive tech hears "Actions for Dr. Rahman". */
+  rowLabel?: (row: T) => string;
   /** Called after the pointer rests on a row, to warm the detail query. */
   onRowIntent?: (row: T) => void;
   empty: React.ReactNode;
@@ -149,6 +151,7 @@ export function DataTable<T>({
   isFetching,
   sort,
   rowActions,
+  rowLabel,
   onRowIntent,
   empty,
   zone = 'ceil',
@@ -275,7 +278,10 @@ export function DataTable<T>({
                 ))}
                 {rowActions && (
                   <td className="w-14 pe-4 text-end">
-                    <Actions actions={rowActions(row)} label="Row actions" />
+                    <Actions
+                      actions={rowActions(row)}
+                      label={rowLabel ? `Actions for ${rowLabel(row)}` : 'Row actions'}
+                    />
                   </td>
                 )}
               </tr>
@@ -322,7 +328,12 @@ export function DataTable<T>({
                   </div>
                 )}
               </div>
-              {rowActions && <Actions actions={rowActions(row)} label="Row actions" />}
+              {rowActions && (
+                <Actions
+                  actions={rowActions(row)}
+                  label={rowLabel ? `Actions for ${rowLabel(row)}` : 'Row actions'}
+                />
+              )}
             </li>
           );
         })}

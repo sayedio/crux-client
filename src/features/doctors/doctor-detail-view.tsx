@@ -434,6 +434,7 @@ export function DoctorDetailView({ doctorId, tz }: { doctorId: string; tz: strin
                   onChange: (rsort) => void setUrl({ rsort: rsort as PatientSort, rpage: 1 }),
                 }}
                 rowActions={actionsFor}
+                rowLabel={(p) => p.name}
                 onRowIntent={(p) => void qc.prefetchQuery(patientDetailQuery(patientsApi, p.id))}
                 removingId={unlink.isPending ? unlink.variables?.patientId : null}
                 empty={

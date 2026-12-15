@@ -44,7 +44,7 @@ export function Select({
         aria-invalid={invalid || undefined}
         className={cn(
           controlClass,
-          'flex h-11 items-center justify-between gap-2 px-3 text-start data-[placeholder]:text-ink-muted/80',
+          'flex h-11 items-center justify-between gap-2 px-3 text-start data-[placeholder]:text-ink-muted',
           className,
         )}
         {...aria}

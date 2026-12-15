@@ -69,7 +69,7 @@ export function DatePicker({
             {...aria}
           >
             <CalendarDays className="size-4 shrink-0 text-ink-muted" aria-hidden />
-            <span className={cn('truncate', !selected && 'text-ink-muted/80')}>
+            <span className={cn('truncate', !selected && 'text-ink-muted')}>
               {selected ? formatDate(selected) : placeholder}
             </span>
           </button>

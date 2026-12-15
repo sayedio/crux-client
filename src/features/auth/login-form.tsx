@@ -158,9 +158,7 @@ export function LoginForm({ next, reason }: { next?: string | undefined; reason?
       {publicEnv.demoMode && publicEnv.demoAccounts.length > 0 && (
         <div className="mt-8 border-t border-line pt-6">
           <p className="text-label text-ink">Try a demo account</p>
-          <p className="mt-1 text-caption text-ink-muted">
-            Fills the form with a seeded demo account.
-          </p>
+          <p className="mt-1 text-caption text-ink-muted">Fills the form with a seeded demo account.</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {publicEnv.demoAccounts.map((account) => (
               <Button

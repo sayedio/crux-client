@@ -1,11 +1,11 @@
-import { Gauge, LockKeyhole, Stethoscope, UsersRound, type LucideIcon } from 'lucide-react';
+import { Gauge, Stethoscope, UsersRound, type LucideIcon } from 'lucide-react';
 import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
 import Link from 'next/link';
 import { Logo } from '@/components/layout/logo';
 import { ThemeToggle } from '@/components/layout/theme-menu';
 import { buttonVariants } from '@/components/ui/button';
-import { RosterPreview } from '@/features/marketing/roster-preview';
+import { CareNetwork } from '@/features/marketing/care-network';
 import { SESSION_MARKER } from '@/lib/auth/session-marker';
 import { cn } from '@/lib/cn';
 
@@ -14,6 +14,9 @@ export const metadata: Metadata = {
   description:
     'Crux Doctor Tracker keeps doctors, patients and the assignments between them in one secure admin portal.',
 };
+
+const HERO_BUTTON = 'h-[46px] rounded-[10px] px-5 text-[15px] font-bold';
+const HERO_BUTTON_QUIET = 'border-control-edge px-[19px]';
 
 const ZONES: { icon: LucideIcon; title: string; body: string; tile: string }[] = [
   {
@@ -63,47 +66,58 @@ export default async function Home() {
 
   return (
     <div className="min-h-dvh bg-canvas">
-      <header className="mx-auto flex h-18 max-w-[1200px] items-center justify-between px-5 sm:px-8">
+      <header className="mx-auto flex h-19 max-w-[1200px] items-center justify-between px-5 sm:px-6">
         <Link href="/" aria-label="Crux Doctor Tracker, home" className="flex items-center gap-3 text-ink">
           <Logo variant="lockup" height={24} decorative />
           <span aria-hidden className="hidden h-4 w-px bg-line-strong/50 sm:block" />
-          <span className="hidden text-label text-ink-muted sm:block">Doctor Tracker</span>
+          <span className="relative top-px hidden text-label text-ink-muted sm:block">Doctor Tracker</span>
         </Link>
         <div className="flex items-center gap-2">
-          <ThemeToggle />
-          <Link href={primary.href} className={buttonVariants({ variant: 'primary', size: 'md' })}>
+          <ThemeToggle indicator className="[&_svg]:size-[20px]" />
+          <Link
+            href={primary.href}
+            className={cn(buttonVariants({ variant: 'primary', size: 'md' }), 'text-[14px] font-bold')}
+          >
             {primary.label}
           </Link>
         </div>
       </header>
 
       <main id="main">
-        <section className="mx-auto grid max-w-[1200px] items-center gap-16 px-5 pt-10 pb-24 sm:px-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:pt-20 lg:pb-32">
-          <div className="max-w-[560px]">
-            <h1 className="text-display text-ink">Know who is caring for whom.</h1>
-            <p className="mt-6 max-w-[48ch] text-body-lg text-ink-muted">
-              Crux Doctor Tracker keeps doctors, patients and the assignments between them in one secure
-              place, with search that answers as you type and a dashboard that shows where care is stretched.
+        <section className="pt-10 pb-11">
+          <div className="mx-auto max-w-[1200px] px-5 text-center sm:px-6">
+            <h1 className="mx-auto max-w-[760px] text-[length:clamp(32px,11vw,44px)] leading-[1.06] font-extrabold tracking-[-0.045em] text-ink [text-wrap:balance] sm:text-[64px] sm:leading-[64px] lg:text-[80px] lg:leading-[80px] lg:[text-wrap:wrap]">
+              Know who is caring for whom.
+            </h1>
+            <p className="mx-auto mt-[22px] max-w-[640px] text-[18px] leading-[29px] text-ink-muted">
+              Crux links every patient to the doctors responsible for them, so a gap in care shows up on
+              screen before it shows up on the ward.
             </p>
-            <div className="mt-9 flex flex-wrap items-center gap-3">
-              <Link href={primary.href} className={buttonVariants({ variant: 'primary', size: 'lg' })}>
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5">
+              <Link
+                href={primary.href}
+                className={cn(buttonVariants({ variant: 'primary', size: 'lg' }), HERO_BUTTON)}
+              >
                 {primary.label}
               </Link>
-              <a href="#inside" className={buttonVariants({ variant: 'secondary', size: 'lg' })}>
+              <a
+                href="#inside"
+                className={cn(
+                  buttonVariants({ variant: 'secondary', size: 'lg' }),
+                  HERO_BUTTON,
+                  HERO_BUTTON_QUIET,
+                )}
+              >
                 See what is inside
               </a>
             </div>
-            <p className="mt-6 flex items-center gap-2 text-caption text-ink-muted">
-              <LockKeyhole className="size-3.5" aria-hidden />
-              For authorized staff. Accounts are created by an administrator.
-            </p>
           </div>
 
-          <RosterPreview className="landing-rise mx-auto w-full max-w-[460px] lg:me-0" />
+          <CareNetwork className="mt-10" />
         </section>
 
         <section id="inside" aria-labelledby="zones-heading" className="border-y border-line bg-surface">
-          <div className="mx-auto max-w-[1200px] px-5 py-20 sm:px-8">
+          <div className="mx-auto max-w-[1200px] px-5 py-20 sm:px-6">
             <div className="max-w-[640px]">
               <h2 id="zones-heading" className="text-title-1 text-ink">
                 Three places, each with its own color
@@ -127,7 +141,7 @@ export default async function Home() {
           </div>
         </section>
 
-        <section aria-labelledby="details-heading" className="mx-auto max-w-[1200px] px-5 py-20 sm:px-8">
+        <section aria-labelledby="details-heading" className="mx-auto max-w-[1200px] px-5 py-20 sm:px-6">
           <div className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
             <div>
               <h2 id="details-heading" className="text-title-1 text-ink">
@@ -151,7 +165,7 @@ export default async function Home() {
       </main>
 
       <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-[1200px] flex-col gap-4 px-5 py-8 text-caption text-ink-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <div className="mx-auto flex max-w-[1200px] flex-col gap-4 px-5 py-8 text-caption text-ink-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <span className="flex items-center gap-2.5">
             <Logo variant="mark" height={18} decorative />
             Crux Doctor Tracker, built for the Doctor Tracker full-stack assessment.

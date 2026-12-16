@@ -28,7 +28,7 @@ const PLAN: { viewport: ViewportName; theme: Theme; views: View[] }[] = [
     views: ['landing', 'login', 'dashboard', 'doctor-detail', 'patient-detail', 'add-patient'],
   },
   { viewport: 'desktop', theme: 'dark', views: ['dashboard', 'patients'] },
-  { viewport: 'mobile', theme: 'light', views: ['dashboard', 'patients'] },
+  { viewport: 'mobile', theme: 'light', views: ['landing', 'dashboard', 'patients'] },
   { viewport: 'mobile', theme: 'dark', views: ['doctor-detail'] },
 ];
 

@@ -13,6 +13,7 @@ describe('URL parsers', () => {
     expect(parseAsPositiveInt.parse('0')).toBeNull();
     expect(parseAsPositiveInt.parse('-2')).toBeNull();
     expect(parseAsPositiveInt.parse('abc')).toBeNull();
+    expect(parseAsPositiveInt.parse('99999')).toBe(10_000);
   });
 
   it('allows zero for counts but not negatives', () => {

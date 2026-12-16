@@ -6,11 +6,14 @@ export const parseAsLocalDate = createParser({
   serialize: (value: string) => value,
 });
 
+/** Largest page number the API accepts; a hand-edited URL above it is clamped, not sent as a 422. */
+const MAX_PAGE = 10_000;
+
 /** Positive integer with a floor, e.g. page numbers. */
 export const parseAsPositiveInt = createParser({
   parse: (value) => {
     const n = Number.parseInt(value, 10);
-    return Number.isFinite(n) && n >= 1 ? n : null;
+    return Number.isFinite(n) && n >= 1 ? Math.min(n, MAX_PAGE) : null;
   },
   serialize: (value: number) => String(value),
 });

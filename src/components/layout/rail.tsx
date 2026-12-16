@@ -42,7 +42,7 @@ export function Rail({ onOpenPalette }: { onOpenPalette: () => void }) {
   return (
     <aside
       aria-label="Primary"
-      className="fixed inset-y-0 start-0 z-30 hidden w-[76px] flex-col items-center border-e border-line bg-canvas px-2 py-4 md:flex lg:hidden"
+      className="fixed inset-y-0 start-0 z-30 hidden w-[76px] flex-col items-center border-e border-line bg-canvas px-2 py-4 md:flex xl:hidden"
     >
       <Link href="/" aria-label="Crux Doctor Tracker, home" className="mb-5 rounded-control p-2">
         <Logo variant="mark" height={28} decorative />

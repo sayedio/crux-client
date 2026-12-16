@@ -328,7 +328,7 @@ export function DoctorDetailView({ doctorId, tz }: { doctorId: string; tz: strin
         </div>
       </SignBand>
 
-      <div className="grid items-start gap-5 lg:grid-cols-[340px_minmax(0,1fr)]">
+      <div className="grid items-start gap-5 min-[1440px]:grid-cols-[340px_minmax(0,1fr)]">
         <section aria-labelledby="profile-heading" className="panel p-5 lg:sticky lg:top-6">
           <h2 id="profile-heading" className="mb-4 text-title-3">
             Profile

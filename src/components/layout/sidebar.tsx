@@ -53,7 +53,7 @@ export function Sidebar({ onOpenPalette }: { onOpenPalette: () => void }) {
   return (
     <aside
       aria-label="Primary"
-      className="fixed inset-y-0 start-0 z-30 hidden w-[240px] flex-col border-e border-line bg-canvas lg:flex"
+      className="fixed inset-y-0 start-0 z-30 hidden w-[240px] flex-col border-e border-line bg-canvas xl:flex"
     >
       <div className="flex h-16 items-center px-5">
         <Link

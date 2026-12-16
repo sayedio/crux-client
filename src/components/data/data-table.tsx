@@ -201,9 +201,9 @@ export function DataTable<T>({
       className={cn('transition-opacity duration-150', isFetching && 'opacity-60', className)}
       aria-busy={isFetching || undefined}
     >
-      {/* md and up: a real table, scrolling sideways rather than overflowing the page */}
-      <div className="hidden overflow-x-auto md:block">
-        <table className="w-full min-w-[720px] border-collapse text-start" onKeyDown={onKeyDown}>
+      {/* lg and up: a real table, scrolling sideways rather than overflowing the page */}
+      <div className="relative hidden overflow-x-auto lg:block">
+        <table className="w-full min-w-[600px] border-collapse text-start" onKeyDown={onKeyDown}>
           <caption className="sr-only">{caption}</caption>
           <thead>
             <tr className="border-b border-line">
@@ -222,7 +222,7 @@ export function DataTable<T>({
                       : undefined
                   }
                   className={cn(
-                    'h-10 whitespace-nowrap bg-surface-2/60 px-4 text-caption font-semibold text-ink-muted first:ps-5',
+                    'h-10 whitespace-nowrap bg-surface-2/60 px-3 text-caption font-semibold text-ink-muted first:ps-5 min-[1440px]:px-4',
                     c.align === 'end' ? 'text-end' : 'text-start',
                     c.hideBelow && hide[c.hideBelow],
                   )}
@@ -258,7 +258,7 @@ export function DataTable<T>({
                     <td
                       key={c.id}
                       className={cn(
-                        'h-[var(--row-h)] px-4 align-middle text-body',
+                        'h-[var(--row-h)] px-3 align-middle text-body min-[1440px]:px-4',
                         i === 0 && 'relative ps-5',
                         c.align === 'end' && 'text-end',
                         c.hideBelow && hide[c.hideBelow],
@@ -292,8 +292,8 @@ export function DataTable<T>({
         </table>
       </div>
 
-      {/* below md: stacked rows, not cards */}
-      <ul className="divide-y divide-line md:hidden" aria-label={caption} onKeyDown={onKeyDown}>
+      {/* below lg: stacked rows, not cards */}
+      <ul className="divide-y divide-line lg:hidden" aria-label={caption} onKeyDown={onKeyDown}>
         {list.map((row) => {
           const id = getRowId(row);
           const title = byMobile('title')[0];

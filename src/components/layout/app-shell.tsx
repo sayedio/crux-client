@@ -41,11 +41,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <Sidebar onOpenPalette={openPalette} />
       <Rail onOpenPalette={openPalette} />
       <MobileTopbar onOpenPalette={openPalette} />
-      <div className="md:ps-[76px] lg:ps-[240px]">
+      <div className="md:ps-[76px] xl:ps-[240px]">
         <main
           id="main"
           tabIndex={-1}
-          className="mx-auto w-full max-w-[1400px] px-4 pb-28 pt-5 outline-none md:px-7 md:pb-14 md:pt-7 lg:px-10 lg:pt-8"
+          className="mx-auto w-full max-w-[1400px] px-4 pb-28 pt-5 outline-none md:px-7 md:pb-14 md:pt-7 lg:pt-8 xl:px-6 min-[1440px]:px-10"
         >
           {children}
         </main>

@@ -39,12 +39,12 @@ const SORT_OPTIONS: { value: DoctorSort; label: string }[] = [
   { value: 'activePatientCount', label: 'Fewest patients' },
 ];
 
-export function DoctorsView() {
+export function DoctorsView({ tz }: { tz: string }) {
   const can = useCan();
   const qc = useQueryClient();
   const router = useRouter();
   const [url, setUrl] = useQueryStates(doctorSearchParams, { history: 'push' });
-  const params = toDoctorListParams(url);
+  const params = toDoctorListParams(url, tz);
 
   const list = useQuery(doctorListQuery(doctorsApi, params));
   const facets = useQuery(doctorFacetsQuery(doctorsApi));

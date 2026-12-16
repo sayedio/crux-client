@@ -53,7 +53,7 @@ export default async function DoctorPage({ params, searchParams }: Props) {
 
   const qc = getServerQueryClient();
   await Promise.all([
-    qc.prefetchQuery(doctorPatientsQuery(createDoctorsApi(serverFetcher), doctorId, toRosterParams(roster))),
+    qc.prefetchQuery(doctorPatientsQuery(createDoctorsApi(serverFetcher), doctorId, toRosterParams(roster, tz))),
     qc.prefetchQuery(taxonomyQuery(createTaxonomiesApi(serverFetcher), 'CONDITION')),
     qc.prefetchQuery(summaryQuery(createAnalyticsApi(serverFetcher), '30d', tz)),
   ]);

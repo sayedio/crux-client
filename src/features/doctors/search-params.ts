@@ -37,15 +37,15 @@ export interface DoctorUrlState {
   perPage: number;
 }
 
-/** URL state to API params. Dates become the start and end of the local day, as ISO strings. */
-export function toDoctorListParams(url: DoctorUrlState): DoctorListParams {
+/** URL state to API params. Dates become the start and end of the day in 	z, as ISO strings. */
+export function toDoctorListParams(url: DoctorUrlState, tz?: string): DoctorListParams {
   return {
     q: url.q || undefined,
     specialization: url.specialization.length ? url.specialization : undefined,
     hospital: url.hospital.length ? url.hospital : undefined,
     status: url.status.length ? url.status : undefined,
-    createdFrom: url.from ? startOfDayIso(url.from) : undefined,
-    createdTo: url.to ? endOfDayIso(url.to) : undefined,
+    createdFrom: url.from ? startOfDayIso(url.from, tz) : undefined,
+    createdTo: url.to ? endOfDayIso(url.to, tz) : undefined,
     minPatients: url.minPatients ?? undefined,
     maxPatients: url.maxPatients ?? undefined,
     sort: url.sort,

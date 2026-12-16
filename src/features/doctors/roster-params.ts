@@ -31,14 +31,14 @@ export interface RosterUrlState {
   rperPage: number;
 }
 
-export function toRosterParams(url: RosterUrlState): DoctorPatientListParams {
+export function toRosterParams(url: RosterUrlState, tz?: string): DoctorPatientListParams {
   return {
     q: url.rq || undefined,
     condition: url.rcondition.length ? url.rcondition : undefined,
     severity: url.rseverity.length ? url.rseverity : undefined,
     careStatus: url.rcare.length ? url.rcare : undefined,
-    intakeFrom: url.rfrom ? startOfDayIso(url.rfrom) : undefined,
-    intakeTo: url.rto ? endOfDayIso(url.rto) : undefined,
+    intakeFrom: url.rfrom ? startOfDayIso(url.rfrom, tz) : undefined,
+    intakeTo: url.rto ? endOfDayIso(url.rto, tz) : undefined,
     sort: url.rsort,
     page: url.rpage,
     perPage: url.rperPage,

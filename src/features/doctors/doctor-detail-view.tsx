@@ -78,7 +78,7 @@ export function DoctorDetailView({ doctorId, tz }: { doctorId: string; tz: strin
   const [url, setUrl] = useQueryStates(rosterSearchParams, { history: 'push' });
 
   const detail = useQuery(doctorDetailQuery(doctorsApi, doctorId));
-  const roster = useQuery(doctorPatientsQuery(doctorsApi, doctorId, toRosterParams(url)));
+  const roster = useQuery(doctorPatientsQuery(doctorsApi, doctorId, toRosterParams(url, tz)));
   const conditions = useQuery(taxonomyQuery(taxonomiesApi, 'CONDITION'));
   const summary = useQuery(summaryQuery(analyticsApi, '30d', tz));
 

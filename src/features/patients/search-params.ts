@@ -56,7 +56,7 @@ export interface PatientUrlState {
   perPage: number;
 }
 
-export function toPatientListParams(url: PatientUrlState): PatientListParams {
+export function toPatientListParams(url: PatientUrlState, tz?: string): PatientListParams {
   return {
     q: url.q || undefined,
     condition: url.condition.length ? url.condition : undefined,
@@ -65,8 +65,8 @@ export function toPatientListParams(url: PatientUrlState): PatientListParams {
     gender: url.gender.length ? url.gender : undefined,
     doctorId: url.doctorId ?? undefined,
     unassigned: url.unassigned || undefined,
-    intakeFrom: url.from ? startOfDayIso(url.from) : undefined,
-    intakeTo: url.to ? endOfDayIso(url.to) : undefined,
+    intakeFrom: url.from ? startOfDayIso(url.from, tz) : undefined,
+    intakeTo: url.to ? endOfDayIso(url.to, tz) : undefined,
     ageMin: url.ageMin ?? undefined,
     ageMax: url.ageMax ?? undefined,
     sort: url.sort,

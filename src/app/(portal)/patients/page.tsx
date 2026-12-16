@@ -9,6 +9,7 @@ import { createTaxonomiesApi } from '@/features/taxonomies/api';
 import { taxonomyQuery } from '@/features/taxonomies/queries';
 import { serverFetcher } from '@/lib/api/server-fetcher';
 import { getServerQueryClient } from '@/lib/query/server-query-client';
+import { getRequestTimeZone } from '@/lib/tz.server';
 
 export const metadata: Metadata = { title: 'Patients' };
 
@@ -17,18 +18,18 @@ export default async function PatientsPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const url = await loadPatientSearchParams(searchParams);
+  const [url, tz] = await Promise.all([loadPatientSearchParams(searchParams), getRequestTimeZone()]);
   const qc = getServerQueryClient();
 
   await Promise.all([
-    qc.prefetchQuery(patientListQuery(createPatientsApi(serverFetcher), toPatientListParams(url))),
+    qc.prefetchQuery(patientListQuery(createPatientsApi(serverFetcher), toPatientListParams(url, tz))),
     qc.prefetchQuery(taxonomyQuery(createTaxonomiesApi(serverFetcher), 'CONDITION')),
   ]);
 
   return (
     <HydrationBoundary state={dehydrate(qc)}>
       <Suspense>
-        <PatientsView />
+        <PatientsView tz={tz} />
       </Suspense>
     </HydrationBoundary>
   );

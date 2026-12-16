@@ -48,6 +48,14 @@ describe('date formatting', () => {
     expect(startOfDayIso('bad')).toBeUndefined();
   });
 
+  it('uses the given time zone, so server and browser build the same boundaries', () => {
+    expect(startOfDayIso('2026-09-01', 'Asia/Dhaka')).toBe('2026-08-31T18:00:00.000Z');
+    expect(endOfDayIso('2026-09-01', 'Asia/Dhaka')).toBe('2026-09-01T17:59:59.999Z');
+    expect(startOfDayIso('2026-09-01', 'UTC')).toBe('2026-09-01T00:00:00.000Z');
+    expect(startOfDayIso('2026-09-01', 'America/New_York')).toBe('2026-09-01T04:00:00.000Z');
+    expect(startOfDayIso('bad', 'UTC')).toBeUndefined();
+  });
+
   it('computes an age from a date of birth', () => {
     const now = new Date(2026, 5, 15);
     expect(ageFromDob('2000-06-15', now)).toBe(26);

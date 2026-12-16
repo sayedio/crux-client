@@ -1,3 +1,5 @@
+import { TZDate } from '@date-fns/tz';
+
 const dateFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 const dateTimeFmt = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric',
@@ -56,20 +58,29 @@ export function parseLocalDate(value: string): Date | undefined {
   return Number.isNaN(date.getTime()) ? undefined : date;
 }
 
-/** Start of the given local day as an ISO string with the viewer's offset. */
-export function startOfDayIso(localDate: string): string | undefined {
-  const date = parseLocalDate(localDate);
-  if (!date) return undefined;
-  date.setHours(0, 0, 0, 0);
-  return date.toISOString();
+const DAY_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+/** A wall-clock instant on `localDate` in `tz`; without `tz` it uses the runtime's own zone. */
+function wallClock(localDate: string, tz: string | undefined, h: number, m: number, s: number, ms: number) {
+  const match = DAY_RE.exec(localDate);
+  if (!match) return undefined;
+  const [y, mo, d] = [Number(match[1]), Number(match[2]) - 1, Number(match[3])];
+  const date = tz ? new TZDate(y, mo, d, h, m, s, ms, tz) : new Date(y, mo, d, h, m, s, ms);
+  // `new Date(ms)` so the result is always a `Z` instant, never a `+06:00` offset string.
+  return Number.isNaN(date.getTime()) ? undefined : new Date(date.getTime()).toISOString();
 }
 
-/** End of the given local day as an ISO string. */
-export function endOfDayIso(localDate: string): string | undefined {
-  const date = parseLocalDate(localDate);
-  if (!date) return undefined;
-  date.setHours(23, 59, 59, 999);
-  return date.toISOString();
+/**
+ * Start of the given day as an ISO instant. Pass the viewer's `tz` so the server render and the
+ * browser build the same query (the server runs in UTC, the browser does not).
+ */
+export function startOfDayIso(localDate: string, tz?: string): string | undefined {
+  return wallClock(localDate, tz, 0, 0, 0, 0);
+}
+
+/** End of the given day as an ISO instant. */
+export function endOfDayIso(localDate: string, tz?: string): string | undefined {
+  return wallClock(localDate, tz, 23, 59, 59, 999);
 }
 
 /** Whole years between a `yyyy-MM-dd` birth date and today. */

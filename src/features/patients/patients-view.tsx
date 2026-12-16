@@ -47,11 +47,11 @@ const SORT_LABELS: Record<PatientSort, string> = {
 };
 const SORT_OPTIONS = PATIENT_SORTS.map((value) => ({ value, label: SORT_LABELS[value] }));
 
-export function PatientsView() {
+export function PatientsView({ tz }: { tz: string }) {
   const can = useCan();
   const qc = useQueryClient();
   const [url, setUrl] = useQueryStates(patientSearchParams, { history: 'push' });
-  const params = toPatientListParams(url);
+  const params = toPatientListParams(url, tz);
 
   const list = useQuery(patientListQuery(patientsApi, params));
   const conditions = useQuery(taxonomyQuery(taxonomiesApi, 'CONDITION'));

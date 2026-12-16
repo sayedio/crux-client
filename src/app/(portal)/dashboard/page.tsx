@@ -54,7 +54,7 @@ export default async function DashboardPage({
 
   return (
     <HydrationBoundary state={dehydrate(qc)}>
-      <DashboardView range={range} tz={tz} />
+      <DashboardView tz={tz} />
     </HydrationBoundary>
   );
 }

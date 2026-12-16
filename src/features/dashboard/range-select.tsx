@@ -1,7 +1,6 @@
 'use client';
 
 import { parseAsStringLiteral, useQueryState } from 'nuqs';
-import * as React from 'react';
 import { SegmentedControl } from '@/components/ui/segmented-control';
 import { DASHBOARD_RANGES, type DashboardRange } from './queries';
 
@@ -14,14 +13,17 @@ const SHORT: Record<DashboardRange, string> = {
   '12m': '12 months',
 };
 
-/** The date range lives in the URL (`?range=`) and re-renders the server prefetch when it changes. */
-export function RangeSelect({ onPendingChange }: { onPendingChange?: (pending: boolean) => void }) {
-  const [isPending, startTransition] = React.useTransition();
-  const [range, setRange] = useQueryState('range', parser.withOptions({ shallow: false, startTransition }));
+/**
+ * The date range lives in the URL (`?range=`) so a view can be shared, but changing it is handled in
+ * the browser. The panels re-key on it, so each one shows its own skeleton at once and fills in as its
+ * request returns, instead of the whole page waiting on a server round trip first.
+ */
+export function useDashboardRange() {
+  return useQueryState('range', parser);
+}
 
-  React.useEffect(() => {
-    onPendingChange?.(isPending);
-  }, [isPending, onPendingChange]);
+export function RangeSelect() {
+  const [range, setRange] = useDashboardRange();
 
   return (
     <SegmentedControl

@@ -1,6 +1,5 @@
 'use client';
 
-import * as React from 'react';
 import { SignBand } from '@/components/layout/sign-band';
 import { useCan, useSession } from '@/features/auth/session-provider';
 import { Census } from './census';
@@ -15,8 +14,8 @@ import {
   SeverityPanel,
   SpecializationsPanel,
 } from './panels';
-import { RANGE_PHRASES, type DashboardRange } from './queries';
-import { RangeSelect } from './range-select';
+import { RANGE_PHRASES } from './queries';
+import { RangeSelect, useDashboardRange } from './range-select';
 
 function greeting(hour: number): string {
   if (hour < 5) return 'Good evening';
@@ -26,10 +25,10 @@ function greeting(hour: number): string {
 }
 
 /** Header with the range control, the totals strip, then independent panels that load and fail on their own. */
-export function DashboardView({ range, tz }: { range: DashboardRange; tz: string }) {
+export function DashboardView({ tz }: { tz: string }) {
   const can = useCan();
   const { user } = useSession();
-  const [switching, setSwitching] = React.useState(false);
+  const [range] = useDashboardRange();
   const hour = Number(
     new Intl.DateTimeFormat('en-US', { hour: 'numeric', hourCycle: 'h23', timeZone: tz }).format(new Date()),
   );
@@ -45,8 +44,7 @@ export function DashboardView({ range, tz }: { range: DashboardRange; tz: string
             {greeting(hour)}, {firstName}. Totals are live; new records cover {RANGE_PHRASES[range]}.
           </span>
         }
-        fetching={switching}
-        actions={<RangeSelect onPendingChange={setSwitching} />}
+        actions={<RangeSelect />}
       />
 
       <Panel title="Totals" height={130}>

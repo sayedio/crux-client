@@ -7,7 +7,7 @@
 
 # Crux Doctor Tracker: Web client
 
-Crux Doctor Tracker is my submission for the Doctor Tracker full-stack assessment. This repository is the **web client**, a Next.js 16 app that talks to a separate Express API over REST. The API lives in its own repository (see [Related repositories](#related-repositories)).
+Crux Doctor Tracker is my submission for the Doctor Tracker full-stack assessment. This repository is the **web client**, a Next.js 16 app that talks to a separate Express API over REST. The API lives in its own repository, [sayedio/crux-backend](https://github.com/sayedio/crux-backend) (see [Related repositories](#related-repositories)).
 
 ## Description
 
@@ -49,7 +49,7 @@ pnpm dev
 
 Open http://localhost:3000 and sign in with a seeded account (see [Credentials](#credentials)), or turn on demo mode and use the one-click buttons.
 
-To run the API locally, follow the setup in the API repository: it needs a MongoDB replica set, then `npm run db:indexes`, `npm run user:super-admin`, `npm run db:seed` and `npm run dev` (port 4000). Add `http://localhost:3000` to its `CORS_ORIGINS` only if you call it from the browser directly. This client never does, because it proxies through its own origin (see Technical decisions).
+To run the API locally, follow the setup in the [API repository](https://github.com/sayedio/crux-backend#readme): it needs a MongoDB replica set, then `npm run db:indexes`, `npm run user:super-admin`, `npm run db:seed` and `npm run dev` (port 4000). Add `http://localhost:3000` to its `CORS_ORIGINS` only if you call it from the browser directly. This client never does, because it proxies through its own origin (see Technical decisions).
 
 ### Environment variables
 
@@ -215,4 +215,4 @@ For a reviewer there is nothing to type. On the sign-in page, under "Demo accoun
 
 ## Related repositories
 
-- **API:** the Express 5 + MongoDB service this client calls, with its own README (setup, architecture, data model and ER diagram, endpoints, technical decisions). Deployed at https://crux-api-pro.vercel.app.
+- **API:** [sayedio/crux-backend](https://github.com/sayedio/crux-backend), the Express 5 + MongoDB service this client calls, with its own README (setup, architecture, data model and ER diagram, endpoints, technical decisions). Deployed at https://crux-api-pro.vercel.app.

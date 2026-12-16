@@ -92,7 +92,7 @@ export function LoginForm({ next, reason }: { next?: string | undefined; reason?
     await signIn({ email: values.email, password: values.password, rememberMe: values.rememberMe ?? false });
   });
 
-  // One click, no typing: the seeded demo accounts exist so a reviewer can try each role quickly.
+  // One click, no typing: the seeded demo accounts exist so each role can be tried quickly.
   const [demoEmail, setDemoEmail] = React.useState<string | null>(null);
   const signInAsDemo = async (account: DemoAccount) => {
     setDemoEmail(account.email);

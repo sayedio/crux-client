@@ -168,7 +168,7 @@ export default async function Home() {
         <div className="mx-auto flex max-w-[1200px] flex-col gap-4 px-5 py-8 text-caption text-ink-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <span className="flex items-center gap-2.5">
             <Logo variant="mark" height={18} decorative />
-            Crux Doctor Tracker, built for the Doctor Tracker full-stack assessment.
+            Crux Doctor Tracker. Doctors, patients and the care between them.
           </span>
           <Link
             href={primary.href}

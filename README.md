@@ -7,7 +7,7 @@
 
 # Crux Doctor Tracker: Web client
 
-Crux Doctor Tracker is my submission for the Doctor Tracker full-stack assessment. This repository is the **web client**, a Next.js 16 app that talks to a separate Express API over REST. The API lives in its own repository, [sayedio/crux-backend](https://github.com/sayedio/crux-backend) (see [Related repositories](#related-repositories)).
+Crux Doctor Tracker is a web app for managing doctors, patients and the assignments between them. This repository is the **web client**, a Next.js 16 app that talks to a separate Express API over REST. The API lives in its own repository, [sayedio/crux-backend](https://github.com/sayedio/crux-backend) (see [Related repositories](#related-repositories)).
 
 ## Description
 
@@ -65,7 +65,7 @@ NEXT_PUBLIC_APP_NAME=Crux Doctor Tracker
 
 # Shows one-click "Demo accounts" buttons (super admin, admin, viewer) on the sign-in page.
 # NEXT_PUBLIC_* values are bundled into the browser, so anyone can read these credentials.
-# That is fine for a seeded assessment deployment and wrong for anything real. Leave this
+# That is fine for a seeded demo deployment and wrong for anything real. Leave this
 # false, and the list empty, anywhere that holds real data.
 NEXT_PUBLIC_DEMO_MODE=false
 NEXT_PUBLIC_DEMO_ACCOUNTS=[{"label":"Super admin","email":"superadmin@example.com","password":"change-me-root-123456"},{"label":"Admin","email":"admin@example.com","password":"change-me-too-123456"},{"label":"Viewer","email":"viewer@example.com","password":"change-me-as-well-123"}]
@@ -211,7 +211,7 @@ The portal is for authenticated users only. Three roles exist: `SUPER_ADMIN` (ev
 | Admin | `admin@example.com` | the value of `SEED_DEMO_ADMIN_PASSWORD` the API was seeded with |
 | Viewer | `viewer@example.com` | the value of `SEED_DEMO_VIEWER_PASSWORD` the API was seeded with |
 
-For a reviewer there is nothing to type. On the sign-in page, under "Demo accounts", one button per role signs you straight in. That is only for this assessment deployment: the credentials ship in the browser bundle (`NEXT_PUBLIC_DEMO_ACCOUNTS`), so demo mode must stay off anywhere with real data.
+There is nothing to type. On the sign-in page, under "Demo accounts", one button per role signs you straight in. That is only for the demo deployment: the credentials ship in the browser bundle (`NEXT_PUBLIC_DEMO_ACCOUNTS`), so demo mode must stay off anywhere with real data.
 
 ## Related repositories
 

@@ -14,7 +14,7 @@ export function MobileTopbar({ onOpenPalette }: { onOpenPalette: () => void }) {
   const pathname = usePathname();
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-line bg-canvas/85 px-4 backdrop-blur-md md:hidden">
-      <Link href="/dashboard" aria-label="Crux Doctor Tracker, go to dashboard" className="rounded-control">
+      <Link href="/" aria-label="Crux Doctor Tracker, home" className="rounded-control">
         <Logo variant="mark" height={28} decorative />
       </Link>
       <p className="min-w-0 flex-1 truncate text-[15px] font-semibold">{titleForPath(pathname)}</p>

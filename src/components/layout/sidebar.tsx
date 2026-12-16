@@ -57,8 +57,8 @@ export function Sidebar({ onOpenPalette }: { onOpenPalette: () => void }) {
     >
       <div className="flex h-16 items-center px-5">
         <Link
-          href="/dashboard"
-          aria-label="Crux Doctor Tracker, go to dashboard"
+          href="/"
+          aria-label="Crux Doctor Tracker, home"
           className="flex items-center gap-2.5 rounded-control text-ink"
         >
           <Logo variant="lockup" height={22} decorative />

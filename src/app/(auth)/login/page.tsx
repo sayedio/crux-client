@@ -26,7 +26,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
           <ThemeToggle />
         </header>
 
-        <div className="flex flex-1 items-center justify-center py-12">
+        <div className="flex flex-1 items-center justify-center py-6">
           <LoginForm next={first(params['next'])} reason={first(params['reason'])} />
         </div>
 

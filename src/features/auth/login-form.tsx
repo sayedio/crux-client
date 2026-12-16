@@ -2,7 +2,7 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQueryClient } from '@tanstack/react-query';
-import { AlertCircle, ArrowRight, Eye, EyeOff, Info, Loader2, ShieldCheck, UserCog } from 'lucide-react';
+import { AlertCircle, Eye, EyeOff, Info, Loader2, ShieldCheck, UserCog } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import * as React from 'react';
 import { useForm, useWatch } from 'react-hook-form';
@@ -37,12 +37,12 @@ function lockoutMessage(error: ApiError): string {
   return error.message;
 }
 
-/** A recognisable icon per role, picked from the account's label. */
-function demoIcon(label: string) {
+/** An icon and a one-line reminder of what the role can do, picked from the account's label. */
+function demoRole(label: string) {
   const text = label.toLowerCase();
-  if (text.includes('super')) return ShieldCheck;
-  if (text.includes('admin')) return UserCog;
-  return Eye;
+  if (text.includes('super')) return { Icon: ShieldCheck, hint: 'Full access' };
+  if (text.includes('admin')) return { Icon: UserCog, hint: 'Edit records' };
+  return { Icon: Eye, hint: 'Read only' };
 }
 
 export function LoginForm({ next, reason }: { next?: string | undefined; reason?: string | undefined }) {
@@ -56,6 +56,7 @@ export function LoginForm({ next, reason }: { next?: string | undefined; reason?
     handleSubmit,
     setValue,
     setFocus,
+    clearErrors,
     control,
     formState: { errors, isSubmitting },
   } = useForm<LoginFormValues>({
@@ -95,8 +96,10 @@ export function LoginForm({ next, reason }: { next?: string | undefined; reason?
   const [demoEmail, setDemoEmail] = React.useState<string | null>(null);
   const signInAsDemo = async (account: DemoAccount) => {
     setDemoEmail(account.email);
-    setValue('email', account.email);
-    setValue('password', account.password);
+    // Leaving the empty email box to press this button must not leave "enter a valid email" on screen.
+    clearErrors();
+    setValue('email', account.email, { shouldValidate: false });
+    setValue('password', account.password, { shouldValidate: false });
     const ok = await signIn({ email: account.email, password: account.password, rememberMe: false });
     if (!ok) setDemoEmail(null);
   };
@@ -119,7 +122,7 @@ export function LoginForm({ next, reason }: { next?: string | undefined; reason?
       )}
 
       {/* method="post" keeps credentials out of the URL if someone submits before the page hydrates. */}
-      <form method="post" onSubmit={onSubmit} noValidate className="mt-8 flex flex-col gap-5">
+      <form method="post" onSubmit={onSubmit} noValidate className="mt-6 flex flex-col gap-4">
         <Field label="Email" htmlFor="email" error={errors.email?.message}>
           <Input
             id="email"
@@ -186,36 +189,34 @@ export function LoginForm({ next, reason }: { next?: string | undefined; reason?
       </form>
 
       {publicEnv.demoMode && publicEnv.demoAccounts.length > 0 && (
-        <section aria-labelledby="demo-heading" className="mt-8 border-t border-line pt-6">
+        <section aria-labelledby="demo-heading" className="mt-6 border-t border-line pt-5">
           <h2 id="demo-heading" className="text-label text-ink">
             Demo accounts
           </h2>
-          <p className="mt-1 text-caption text-ink-muted">One click opens the portal with that role.</p>
-          <ul className="mt-3 flex flex-col gap-2">
+          <p className="mt-0.5 text-caption text-ink-muted">One click opens the portal with that role.</p>
+          <ul className="mt-3 grid grid-cols-3 gap-2">
             {publicEnv.demoAccounts.map((account) => {
-              const Icon = demoIcon(account.label);
+              const { Icon, hint } = demoRole(account.label);
               const pending = demoEmail === account.email;
               return (
-                <li key={account.email}>
+                <li key={account.email} className="min-w-0">
                   <button
                     type="button"
+                    title={account.email}
+                    // Pressing the button must not blur the email box first, which would flag it as empty.
+                    onMouseDown={(e) => e.preventDefault()}
                     onClick={() => void signInAsDemo(account)}
                     disabled={demoEmail !== null || isSubmitting}
                     aria-busy={pending}
-                    className="flex w-full items-center gap-3 rounded-control border border-line bg-surface px-3.5 py-2.5 text-start transition-colors hover:bg-surface-2 disabled:cursor-not-allowed disabled:opacity-60"
+                    className="flex h-full w-full flex-col items-start gap-1.5 rounded-control border border-line bg-surface px-3 py-2.5 text-start transition-colors hover:bg-surface-2 disabled:cursor-not-allowed disabled:opacity-60"
                   >
-                    <span className="grid size-8 shrink-0 place-items-center rounded-control bg-surface-2 text-ink-muted">
-                      {pending ? (
-                        <Loader2 className="size-4 animate-spin" aria-hidden />
-                      ) : (
-                        <Icon className="size-4" aria-hidden />
-                      )}
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-label text-ink">{account.label}</span>
-                      <span className="block truncate text-caption text-ink-muted">{account.email}</span>
-                    </span>
-                    <ArrowRight className="size-4 shrink-0 text-ink-muted" aria-hidden />
+                    {pending ? (
+                      <Loader2 className="size-4 animate-spin text-ink-muted" aria-hidden />
+                    ) : (
+                      <Icon className="size-4 text-ink-muted" aria-hidden />
+                    )}
+                    <span className="block w-full truncate text-label text-ink">{account.label}</span>
+                    <span className="block w-full truncate text-caption text-ink-muted">{hint}</span>
                   </button>
                 </li>
               );

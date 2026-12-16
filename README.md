@@ -21,7 +21,8 @@ Crux Doctor Tracker is a secure admin portal for managing doctors and the patien
 
 ### What you can do
 
-- **Start at the landing page.** `/` explains the product in one screen and offers "Sign in", or "Open the dashboard" when you already have a session.
+- **Start at the landing page.** `/` explains the product in one screen. Its picture is the product's idea in miniature: doctors along the top, patients along the bottom, a line for every assignment, and one patient with no line because nobody is caring for them yet. It offers "Sign in", or "Open the dashboard" when you already have a session, and it is drawn for phones as well as wide monitors.
+- **Try every role in one click.** The sign-in page lists the super admin, admin and viewer demo accounts when demo mode is on. Click one and you are in, no typing.
 - **Sign in** with secure cookie sessions. Every portal route is protected, and an expired session is refreshed silently.
 - **Dashboard:** four live totals (doctors, patients with a 30 day trend, critical patients, patients without a doctor), patient intake against its average, the severity mix, each doctor's caseload against the average, the patient profile by care status and age, conditions, specializations and recent activity. Pick 7 days, 30 days, 90 days or 12 months. Every chart has a table view, and every number links to the list it counts.
 - **Doctors:** search, filter (specialization, hospital, status, date added, patient count), sort and paginate. Create and edit in a side sheet. Open a doctor to see their caseload and roster, add a new patient straight onto it, link an existing patient, or remove a patient with Undo.
@@ -46,7 +47,7 @@ cp .env.example .env
 pnpm dev
 ```
 
-Open http://localhost:3000 and sign in with a seeded account (see [Credentials](#credentials)).
+Open http://localhost:3000 and sign in with a seeded account (see [Credentials](#credentials)), or turn on demo mode and use the one-click buttons.
 
 To run the API locally, follow the setup in the API repository: it needs a MongoDB replica set, then `npm run db:indexes`, `npm run user:super-admin`, `npm run db:seed` and `npm run dev` (port 4000). Add `http://localhost:3000` to its `CORS_ORIGINS` only if you call it from the browser directly. This client never does, because it proxies through its own origin (see Technical decisions).
 
@@ -62,10 +63,12 @@ API_INTERNAL_URL=http://localhost:4000
 # Public
 NEXT_PUBLIC_APP_NAME=Crux Doctor Tracker
 
-# Shows "Use admin demo" / "Use viewer demo" buttons on the sign-in page.
-# These must be seeded, deliberately public demo accounts. Never the super admin.
+# Shows one-click "Demo accounts" buttons (super admin, admin, viewer) on the sign-in page.
+# NEXT_PUBLIC_* values are bundled into the browser, so anyone can read these credentials.
+# That is fine for a seeded assessment deployment and wrong for anything real. Leave this
+# false, and the list empty, anywhere that holds real data.
 NEXT_PUBLIC_DEMO_MODE=false
-NEXT_PUBLIC_DEMO_ACCOUNTS=[{"label":"Admin demo","email":"admin@example.com","password":"change-me-too-123456"},{"label":"Viewer demo","email":"viewer@example.com","password":"change-me-as-well-123"}]
+NEXT_PUBLIC_DEMO_ACCOUNTS=[{"label":"Super admin","email":"superadmin@example.com","password":"change-me-root-123456"},{"label":"Admin","email":"admin@example.com","password":"change-me-too-123456"},{"label":"Viewer","email":"viewer@example.com","password":"change-me-as-well-123"}]
 ```
 
 ### Scripts
@@ -83,7 +86,7 @@ The e2e suite signs in with the demo accounts. Override them with `E2E_ADMIN_EMA
 
 ### Deploying to Vercel
 
-Import the repository, keep the Next.js preset, and set one variable: `API_INTERNAL_URL=https://crux-api-pro.vercel.app`. Because the browser only ever calls the web app's own origin, the API needs no CORS entry for this deployment. Set `NEXT_PUBLIC_DEMO_MODE=true` and `NEXT_PUBLIC_DEMO_ACCOUNTS` if you want the demo buttons on the sign-in page.
+Import the repository, keep the Next.js preset, and set one variable: `API_INTERNAL_URL=https://crux-api-pro.vercel.app`. Because the browser only ever calls the web app's own origin, the API needs no CORS entry for this deployment. Also set `NEXT_PUBLIC_DEMO_MODE=true` and `NEXT_PUBLIC_DEMO_ACCOUNTS` (the three seeded accounts) to get the one-click demo buttons on the sign-in page. They are read at build time, so redeploy after changing them.
 
 ## System architecture
 
@@ -129,14 +132,6 @@ src/
   proxy.ts        auth gate and per-request CSP nonce
 e2e/              Playwright specs and the screenshot generator
 ```
-
-### Data model
-
-The client mirrors the API's model. Doctors and patients are many-to-many through assignments, which keep the full history of who cared for whom and when.
-
-![Entity relationship diagram: eight collections, doctors and patients linked many-to-many through assignments](docs/er-diagram.svg)
-
-The diagram is also available as [`docs/er-diagram.svg`](docs/er-diagram.svg). It lists all eight collections with every field.
 
 ## Technical decisions
 
@@ -196,9 +191,9 @@ Captured by `pnpm screenshots` (Playwright) at desktop 1440x900 and mobile 390x8
 
 ### Mobile
 
-| Dashboard, light | Patients with filters, light | Doctor detail, dark |
-|---|---|---|
-| <img src="docs/screenshots/dashboard-mobile-light.png" alt="Dashboard, mobile, light" width="240"> | <img src="docs/screenshots/patients-mobile-light.png" alt="Patients with the filter sheet open, mobile, light" width="240"> | <img src="docs/screenshots/doctor-detail-mobile-dark.png" alt="Doctor detail, mobile, dark" width="240"> |
+| Landing, light | Dashboard, light | Patients with filters, light | Doctor detail, dark |
+|---|---|---|---|
+| <img src="docs/screenshots/landing-mobile-light.png" alt="Landing page, mobile, light" width="200"> | <img src="docs/screenshots/dashboard-mobile-light.png" alt="Dashboard, mobile, light" width="200"> | <img src="docs/screenshots/patients-mobile-light.png" alt="Patients with the filter sheet open, mobile, light" width="200"> | <img src="docs/screenshots/doctor-detail-mobile-dark.png" alt="Doctor detail, mobile, dark" width="200"> |
 
 ## Testing
 
@@ -212,11 +207,12 @@ The portal is for authenticated users only. Three roles exist: `SUPER_ADMIN` (ev
 
 | Role | Email | Password |
 |---|---|---|
+| Super admin | `superadmin@example.com` | the value of `SEED_SUPER_ADMIN_PASSWORD` the API was seeded with |
 | Admin | `admin@example.com` | the value of `SEED_DEMO_ADMIN_PASSWORD` the API was seeded with |
 | Viewer | `viewer@example.com` | the value of `SEED_DEMO_VIEWER_PASSWORD` the API was seeded with |
 
-The reviewer credentials are included in the submission message. The super admin is never shown in the UI.
+For a reviewer there is nothing to type. On the sign-in page, under "Demo accounts", one button per role signs you straight in. That is only for this assessment deployment: the credentials ship in the browser bundle (`NEXT_PUBLIC_DEMO_ACCOUNTS`), so demo mode must stay off anywhere with real data.
 
 ## Related repositories
 
-- **API:** the Express 5 + MongoDB service this client calls, with its own README (setup, architecture, endpoints, technical decisions). Deployed at https://crux-api-pro.vercel.app.
+- **API:** the Express 5 + MongoDB service this client calls, with its own README (setup, architecture, data model and ER diagram, endpoints, technical decisions). Deployed at https://crux-api-pro.vercel.app.

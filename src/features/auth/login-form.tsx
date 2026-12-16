@@ -2,7 +2,7 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQueryClient } from '@tanstack/react-query';
-import { AlertCircle, Eye, EyeOff, Info } from 'lucide-react';
+import { AlertCircle, ArrowRight, Eye, EyeOff, Info, Loader2, ShieldCheck, UserCog } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import * as React from 'react';
 import { useForm, useWatch } from 'react-hook-form';
@@ -13,7 +13,7 @@ import { describedBy, Field, Input } from '@/components/ui/field';
 import { clientFetcher } from '@/lib/api/client-fetcher';
 import { ApiError } from '@/lib/api/api-error';
 import { markSignedIn, safeNextPath } from '@/lib/auth/session-marker';
-import { publicEnv } from '@/lib/env';
+import { publicEnv, type DemoAccount } from '@/lib/env';
 import { asRoute } from '@/lib/routes';
 import { ensureTimeZoneCookie } from '@/lib/tz';
 import { loginSchema } from '@/shared';
@@ -37,6 +37,14 @@ function lockoutMessage(error: ApiError): string {
   return error.message;
 }
 
+/** A recognisable icon per role, picked from the account's label. */
+function demoIcon(label: string) {
+  const text = label.toLowerCase();
+  if (text.includes('super')) return ShieldCheck;
+  if (text.includes('admin')) return UserCog;
+  return Eye;
+}
+
 export function LoginForm({ next, reason }: { next?: string | undefined; reason?: string | undefined }) {
   const router = useRouter();
   const queryClient = useQueryClient();
@@ -57,19 +65,17 @@ export function LoginForm({ next, reason }: { next?: string | undefined; reason?
   });
 
   // The session cookies for this account are about to change, so nothing cached belongs to the new user.
-  const onSubmit = handleSubmit(async (values) => {
+  /** Signs in and leaves the page. Resolves to false, with the reason on screen, when it fails. */
+  const signIn = async (credentials: { email: string; password: string; rememberMe: boolean }) => {
     setFormError(null);
     try {
-      await authApi.login({
-        email: values.email,
-        password: values.password,
-        rememberMe: values.rememberMe ?? false,
-      });
+      await authApi.login(credentials);
       markSignedIn();
       ensureTimeZoneCookie();
       queryClient.clear();
       router.replace(asRoute(safeNextPath(next)));
       router.refresh();
+      return true;
     } catch (e) {
       if (e instanceof ApiError) {
         setFormError(lockoutMessage(e));
@@ -77,8 +83,23 @@ export function LoginForm({ next, reason }: { next?: string | undefined; reason?
       } else {
         setFormError('Something went wrong. Try again.');
       }
+      return false;
     }
+  };
+
+  const onSubmit = handleSubmit(async (values) => {
+    await signIn({ email: values.email, password: values.password, rememberMe: values.rememberMe ?? false });
   });
+
+  // One click, no typing: the seeded demo accounts exist so a reviewer can try each role quickly.
+  const [demoEmail, setDemoEmail] = React.useState<string | null>(null);
+  const signInAsDemo = async (account: DemoAccount) => {
+    setDemoEmail(account.email);
+    setValue('email', account.email);
+    setValue('password', account.password);
+    const ok = await signIn({ email: account.email, password: account.password, rememberMe: false });
+    if (!ok) setDemoEmail(null);
+  };
 
   const rememberMe = useWatch({ control, name: 'rememberMe' });
 
@@ -153,31 +174,54 @@ export function LoginForm({ next, reason }: { next?: string | undefined; reason?
           </p>
         )}
 
-        <Button type="submit" size="lg" loading={isSubmitting} className="mt-1 w-full">
+        <Button
+          type="submit"
+          size="lg"
+          loading={isSubmitting}
+          disabled={demoEmail !== null}
+          className="mt-1 w-full"
+        >
           Sign in
         </Button>
       </form>
 
       {publicEnv.demoMode && publicEnv.demoAccounts.length > 0 && (
-        <div className="mt-8 border-t border-line pt-6">
-          <p className="text-label text-ink">Try a demo account</p>
-          <p className="mt-1 text-caption text-ink-muted">Fills the form with a seeded demo account.</p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {publicEnv.demoAccounts.map((account) => (
-              <Button
-                key={account.email}
-                variant="secondary"
-                size="sm"
-                onClick={() => {
-                  setValue('email', account.email, { shouldValidate: true });
-                  setValue('password', account.password, { shouldValidate: true });
-                }}
-              >
-                Use {account.label.toLowerCase()}
-              </Button>
-            ))}
-          </div>
-        </div>
+        <section aria-labelledby="demo-heading" className="mt-8 border-t border-line pt-6">
+          <h2 id="demo-heading" className="text-label text-ink">
+            Demo accounts
+          </h2>
+          <p className="mt-1 text-caption text-ink-muted">One click opens the portal with that role.</p>
+          <ul className="mt-3 flex flex-col gap-2">
+            {publicEnv.demoAccounts.map((account) => {
+              const Icon = demoIcon(account.label);
+              const pending = demoEmail === account.email;
+              return (
+                <li key={account.email}>
+                  <button
+                    type="button"
+                    onClick={() => void signInAsDemo(account)}
+                    disabled={demoEmail !== null || isSubmitting}
+                    aria-busy={pending}
+                    className="flex w-full items-center gap-3 rounded-control border border-line bg-surface px-3.5 py-2.5 text-start transition-colors hover:bg-surface-2 disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    <span className="grid size-8 shrink-0 place-items-center rounded-control bg-surface-2 text-ink-muted">
+                      {pending ? (
+                        <Loader2 className="size-4 animate-spin" aria-hidden />
+                      ) : (
+                        <Icon className="size-4" aria-hidden />
+                      )}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-label text-ink">{account.label}</span>
+                      <span className="block truncate text-caption text-ink-muted">{account.email}</span>
+                    </span>
+                    <ArrowRight className="size-4 shrink-0 text-ink-muted" aria-hidden />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
       )}
     </div>
   );
